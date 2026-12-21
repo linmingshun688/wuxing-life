@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>传统文化生活顾问 · 八字 · 六爻 · 养生茶</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.js"></script>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#2b2620; --sub:#8a8072; --line:#e5ded2;
+          --gold:#b08d57; --gold-bg:#faf5ec; --ok:#3d6b4f; --warn:#a05a2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Noto Serif SC","Songti SC","SimSun",serif; line-height:1.75; font-size:14px; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 16px 60px; }
+  header { text-align:center; padding:28px 0 8px; }
+  header h1 { font-size:28px; letter-spacing:6px; color:var(--gold,#b08d57); font-weight:600; }
+  header p { font-size:13px; color:var(--sub,#8a8072); margin-top:6px; letter-spacing:1px; }
+  .notice { background:var(--gold-bg,#faf5ec); border:1px solid var(--line,#e5ded2); border-radius:10px;
+            padding:12px 16px; font-size:13px; color:var(--ink); margin:14px 0 22px; text-align:center;
+            font-weight:600; }
+  .langbar { position:fixed; top:14px; right:16px; z-index:10; display:flex;
+              background:var(--card); border:1px solid var(--line,#e5ded2); border-radius:20px;
+              padding:4px 6px; box-shadow:0 1px 4px rgba(43,38,32,.08); }
+  .langbar button { background:#fff; color:var(--gold,#b08d57); border:1px solid var(--gold,#b08d57);
+                    border-radius:20px; padding:6px 18px; font-size:14px; cursor:pointer;
+                    font-family:inherit; margin:0 4px; letter-spacing:1px; }
+  .langbar button.on { background:var(--gold,#b08d57); color:#fff; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:28px; }
+  .card { background:var(--card); border:1px solid var(--line,#e5ded2); border-radius:12px;
+          padding:18px 8px; text-align:center; cursor:pointer; transition:all .2s; }
+  .card:hover { border-color:var(--gold,#b08d57); transform:translateY(-2px); }
+  .card .ico { font-size:28px; color:var(--gold,#b08d57); }
+  .card b { display:block; font-size:16px; margin-top:8px; }
+  .card span { font-size:12px; color:var(--sub,#8a8072); }
+  .panel { background:var(--card); border:1px solid var(--line,#e5ded2); border-radius:14px;
+           padding:24px; margin-bottom:20px; display:none; }
+  .panel.show { display:block; }
+  h2 { font-size:20px; color:var(--gold,#b08d57); margin-bottom:16px; letter-spacing:2px; }
+  label { font-size:14px; color:var(--sub,#8a8072); display:block; margin:12px 0 5px; }
+  input, select { width:100%; padding:10px 12px; border:1px solid var(--line,#e5ded2); border-radius:8px;
+                  font-size:15px; background:#fffdf8; color:var(--ink); font-family:inherit; }
+  button.primary { background:var(--gold,#b08d57); color:#fff; border:none; border-radius:8px; padding:11px 24px;
+           font-size:15px; cursor:pointer; font-family:inherit; letter-spacing:2px; margin-top:16px; }
+  button.ghost { background:#fff; color:var(--gold,#b08d57); border:1px solid var(--gold,#b08d57); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+  .pillar { background:var(--gold-bg,#faf5ec); border:1px solid var(--line,#e5ded2); border-radius:10px;
+            padding:12px 4px; text-align:center; }
+  .pillar .gz { font-size:22px; color:var(--gold,#b08d57); letter-spacing:2px; }
+  .pillar .lb { font-size:12px; color:var(--sub,#8a8072); margin-top:2px; }
+  .wxbar { display:flex; align-items:center; gap:8px; margin:7px 0; font-size:14px; }
+  .wxbar .nm { width:22px; text-align:center; }
+  .wxbar .track { flex:1; height:12px; background:#efe9dc; border-radius:6px; overflow:hidden; }
+  .wxbar .fill { height:100%; background:var(--gold,#b08d57); border-radius:6px; }
+  .wxbar .ct { width:28px; text-align:right; color:var(--sub,#8a8072); font-size:13px; }
+  table.yao { width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; }
+  table.yao th { color:var(--sub,#8a8072); font-weight:400; font-size:13px; padding:7px; border-bottom:1px solid var(--line,#e5ded2); }
+  table.yao td { padding:8px 6px; border-bottom:1px dashed var(--line,#e5ded2); text-align:center; }
+  .moving { color:var(--warn); font-weight:600; }
+  .shiying { color:var(--gold,#b08d57); font-weight:600; }
+  .quote { background:var(--gold-bg,#faf5ec); border-left:3px solid var(--gold,#b08d57); padding:12px 16px;
+           font-size:14px; color:var(--sub,#8a8072); margin:12px 0; border-radius:0 8px 8px 0; }
+  .tea-box { background:var(--gold-bg,#faf5ec); border:1px solid var(--line,#e5ded2); border-radius:10px;
+             padding:16px 18px; margin:12px 0; font-size:14px; }
+  .tea-box b { color:var(--gold,#b08d57); font-size:16px; }
+  .disclaimer { font-size:12px; color:var(--sub,#8a8072); border-top:1px dashed var(--line,#e5ded2);
+                padding-top:14px; margin-top:18px; font-weight:600; line-height:1.8; }
+  .coins { display:flex; justify-content:center; gap:14px; margin:18px 0; }
+  .coin { width:56px; height:56px; border-radius:50%; background:var(--gold-bg,#faf5ec);
+          border:2px solid var(--gold,#b08d57); display:flex; align-items:center; justify-content:center;
+          font-size:22px; color:var(--gold,#b08d57); transition:transform .15s; }
+  #coins.toss svg { animation:shellShake .9s ease; transform-origin:center; }
+  @keyframes shellShake { 0%,100%{transform:rotate(0) translateY(0)} 15%{transform:rotate(-12deg) translateY(-8px)} 35%{transform:rotate(12deg) translateY(-14px)} 55%{transform:rotate(-9deg) translateY(-6px)} 75%{transform:rotate(7deg) translateY(-3px)} }
+  .coin-row { display:flex; align-items:center; gap:8px; margin:5px 0; }
+  .coinpop { animation:coinPop .45s ease backwards; }
+  @keyframes coinPop { from{transform:scale(0) rotate(-40deg); opacity:0} to{transform:scale(1) rotate(0); opacity:1} }
+  .tag { display:inline-block; background:var(--gold-bg,#faf5ec); border:1px solid var(--line,#e5ded2);
+         border-radius:20px; padding:3px 12px; font-size:12px; color:var(--ink); margin:3px 5px 3px 0; }
+  .term { color:var(--gold,#b08d57); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="hTitle">传统文化生活顾问</h1>
+    <p id="hSub">八字详批 · 六爻问卦 · 五行养生茶</p>
+  </header>
+  <div class="notice" id="notice">本服务为传统文化参考，不构成医疗、诊断或任何具体事件的预测建议。</div>
+
+  <div class="langbar">
+    <button id="btnZh" class="on" onclick="setLang('zh')">中文</button>
+    <button id="btnEn" onclick="setLang('en')">English</button>
+  </div>
+
+  <div class="cards">
+    <div class="card" onclick="show('panelBazi')"><div class="ico">☯</div><b id="c1t">八字详批</b><span id="c1s">免费 · 四柱五行十神</span></div>
+    <div class="card" onclick="show('panelLiuyao')"><div class="ico">🪙</div><b id="c2t">六爻问卦</b><span id="c2s">每日一次免费</span></div>
+    <div class="card" onclick="show('panelTea')"><div class="ico">🍵</div><b id="c3t">五行养生茶</b><span id="c3s">药食同源代茶饮</span></div>
+    <div class="card" onclick="show('panelCulture')"><div class="ico">🗺</div><b id="c4t">传统养生文化</b><span id="c4s">穴位图鉴 · 导引文化</span></div>
+    <div class="card" onclick="show('panelHuangli')"><div class="ico">📅</div><b id="c5t">今日黄历</b><span id="c5s">宜忌 · 彭祖百忌</span></div>
+    <div class="card" onclick="show('panelJieqi')"><div class="ico">🌿</div><b id="c6t">节气时令</b><span id="c6s">二十四节气 · 应季养生</span></div>
+    <div class="card" onclick="show('panelWuxing')"><div class="ico">🎨</div><b id="c7t">五行生活文化</b><span id="c7s">颜色 · 方位 · 数字</span></div>
+    <div class="card" onclick="show('panelAbout')"><div class="ico">📜</div><b id="c8t">关于本服务</b><span id="c8s">定位声明 · 使用说明</span></div>
+  </div>
+
+  <!-- 模块一：八字 -->
+  <section class="panel" id="panelBazi">
+    <h2 id="baziTitle">八字详批（免费）</h2>
+    <label id="lbCal">历法</label>
+    <select id="bCal">
+      <option value="solar" id="optSolar">公历</option>
+      <option value="lunar" id="optLunar">农历（闰月月份输负数，如 -4 表示闰四月）</option>
+    </select>
+    <label id="lbY">出生年份<span style="font-weight:400;font-size:11px" id="lbY2">（按上方历法填写）</span></label><input type="number" id="bY" placeholder="如 1990" min="1900" max="2100">
+    <label id="lbM">出生月份（公历）</label><input type="number" id="bM" placeholder="如 6" min="1" max="12">
+    <label id="lbD">出生日期（公历）</label><input type="number" id="bD" placeholder="如 15" min="1" max="31">
+    <label id="lbH">出生时辰（0–23 时）</label><input type="number" id="bH" placeholder="如 14（下午两点）" min="0" max="23">
+    <label id="lbG">性别</label>
+    <select id="bGender"><option id="gM">男</option><option id="gF">女</option></select>
+    <button class="primary" id="btnBazi" onclick="runBazi()">排盘解读</button>
+    <div id="baziOut"></div>
+  </section>
+
+  <!-- 模块二：六爻 -->
+  <section class="panel" id="panelLiuyao">
+    <h2 id="lyTitle">六爻问卦（每日一次免费）</h2>
+    <label id="lyQLabel" for="lyQuestion">最近遇到的事（选填，摇卦种子）</label>
+    <textarea id="lyQuestion" rows="3" placeholder="如：最近项目推进遇到阻力，帮我看看方向" style="width:100%;padding:10px 12px;border:1px solid var(--line,#e5ded2);border-radius:8px;font-size:14px;background:#fffdf8;color:var(--ink);font-family:inherit;resize:vertical"></textarea>
+    <div class="coins" id="coins"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+    <span style="font-size:12px;color:var(--sub,#8a8072)">${t("styleLabel")}</span>
+    <select id="coinStyle" onchange="setCoinStyle(this.value)" style="width:auto;padding:6px 10px;font-size:13px">
+      <option value="gold">${t("styleGold")}</option>
+      <option value="bronze">${t("styleBronze")}</option>
+      <option value="ink">${t("styleInk")}</option>
+    </select>
+  </div>
+  <button class="primary" id="tossBtn" onclick="toss()">摇卦起卦</button>
+    <div id="liuyaoOut"></div>
+    <div class="disclaimer" id="lyLimit"></div>
+  </section>
+
+  <!-- 模块三：养生茶 -->
+  <section class="panel" id="panelTea">
+    <h2 id="teaTitle">五行养生茶</h2>
+    <p style="font-size:13px;color:var(--sub,#8a8072)" id="teaIntro">依据八字五行结构，推荐一款可日常焖泡的药食同源茶饮。</p>
+    <button class="primary" id="teaBtn" onclick="runTeaFromBazi()">按已排八字生成茶饮</button>
+    <button class="ghost" id="teaBtn2" onclick="runTeaGeneric()">直接看通用茶饮</button>
+    <div id="teaOut"></div>
+  </section>
+
+  <!-- 模块四：传统养生文化 -->
+  <section class="panel" id="panelCulture">
+    <h2 id="cultureTitle">传统养生文化</h2>
+    <div id="cultureOut"></div>
+  </section>
+
+  <!-- 模块五：今日黄历 -->
+  <section class="panel" id="panelHuangli">
+    <h2 id="huangliTitle">今日黄历</h2>
+    <div id="huangliOut"></div>
+  </section>
+
+  <!-- 模块六：节气时令 -->
+  <section class="panel" id="panelJieqi">
+    <h2 id="jieqiTitle">节气时令</h2>
+    <div id="jieqiOut"></div>
+  </section>
+
+  <!-- 模块七：五行生活文化 -->
+  <section class="panel" id="panelWuxing">
+    <h2 id="wuxingTitle">五行生活文化</h2>
+    <div id="wuxingOut"></div>
+  </section>
+
+  <!-- 模块八：关于 -->
+  <section class="panel" id="panelAbout">
+    <h2 id="aboutTitle">关于本服务</h2>
+    <div id="aboutOut"></div>
+  </section>
+</div>
+
+<script>
+/* ============ 语言系统 ============ */
+let LANG = localStorage.getItem('wxa_lang') || 'zh';
+const I18N = {
+zh: {
+  hTitle:"传统文化生活顾问", hSub:"八字详批 · 六爻问卦 · 五行养生茶",
+  notice:"本服务为传统文化参考，不构成医疗、诊断或任何具体事件的预测建议。",
+  c1t:"八字详批", c1s:"免费 · 四柱五行十神",
+  c2t:"六爻问卦", c2s:"每日一次免费",
+  c3t:"五行养生茶", c3s:"药食同源代茶饮",
+  baziTitle:"八字详批（免费）", lbCal:"历法", optSolar:"公历",
+  optLunar:"农历（闰月月份输负数，如 -4 表示闰四月）", lbY:"出生年份", lbY2:"（按上方历法填写）",
+  lbM:"出生月份（公历）", lbD:"出生日期（公历）", lbH:"出生时辰（0–23 时）", lbG:"性别", gM:"男", gF:"女",
+  btnBazi:"排盘解读",
+  lyTitle:"六爻问卦（每日一次免费）", lyQLabel:"最近遇到的事（选填，摇卦种子）",
+  styleLabel:"铜钱风格：", styleGold:"鎏金古韵", styleBronze:"青铜铭文", styleInk:"水墨素雅", tossBtn:"摇卦起卦",
+  analysisTitle2:"事情方向参考", matterNote:"针对您所述之事，卦象结构显示以下倾向：", genericNote:"未输入具体事项，按卦象结构本身显示以下传统倾向：", dirTitle:"事情方向参考", analysisNote2:"以上为传统卦理的倾向性描述，仅供参考，不构成对所问之事的预测或承诺。",
+  teaTitle:"五行养生茶", teaIntro:"依据八字五行结构，推荐一款可日常焖泡的药食同源茶饮。",
+  teaBtn:"按已排八字生成茶饮", teaBtn2:"直接看通用茶饮",
+  empty:"请填写完整的出生年、月、日与时辰。",
+  libFail:"历法库（lunar-javascript）加载失败：排盘功能暂不可用。请检查网络连接后刷新页面重试；六爻与养生茶模块不受影响。",
+  lyUsed:"今日的免费问卦次数已用完。明天再来即可。",
+  lyLimit:"每日一次免费（本地按日期记录，清除浏览器数据可重置，如需严格限制请开通云服务）。",
+  teaNoBazi:"请先在「八字详批」中完成排盘，再生成对应茶饮。",
+  dateLunar:(y,m,d,h,sY,sM,sD)=>`输入为农历${y}年${m}月${d}日 ${h}时，对应公历${sY}年${sM}月${sD}日。`,
+  dateSolar:(y,m,d,h,cY,cM,cD)=>`输入为公历${y}年${m}月${d}日 ${h}时，对应农历${cY}年${cM}月${cD}日。`,
+  dayMaster:(g,w)=>`日主为「${g}（${w}）」。`,
+  wxDist:"五行分布（含藏干）",
+  wxNote:(a,b,c)=>`${a}较旺，${b}偏弱${c?"，缺"+c:""}。以上为传统五行模型的描述，不构成健康或事件推断。`,
+  pillars:"逐柱拆解（传统描述）",
+  ssNote:"十神性格为传统命理学的倾向性描述，不构成性格定论。",
+  teaTo:"查看对应养生茶 →",
+  shengxiao:(sx,desc)=>`生肖：${sx} · 年柱${yz0}　纳音：年柱${ny0} · 日柱${ny1}<br>传统上${desc}。纳音为传统干支纪年附带的五行意象，传统上用于趣味参考。`,
+  wangshuai:(level,deLing,mz,mzWx,dw,deDi,deShi,xi)=>`日主旺衰：${level}（传统模型）<br>${deLing}：月支${mz}（${mzWx}）；得地：四支藏干见${dw} ${deDi} 处；得势：天干见${dw} ${deShi} 处<br>传统上认为五行平衡的方向为「${xi}」——此为传统理论描述，不构成改运或择吉建议。`,
+  dayun:"大运", dayunNote:"（十年一步，传统上视为人生阶段划分，仅作阶段描述）",
+  dayunNote2:"十年大环境，与流年逐年叠加共参",
+  liunian:(gz)=>`当前流年：${gz}（排盘当日干支）<br>传统上流年干支与命局构成新的五行组合，此为传统文化知识点，不构成年度运势预测。`,
+  zizuoTitle:"自坐", kongwang:"空亡（日柱旬空）：",
+  shenshaTitle:"神煞",
+  analysisTitle:"综合人物倾向", analysisIntro:"命局十神分布（天干与藏干合计）显示以下倾向：", analysisNote:"以上为传统命理学的倾向性描述，不构成性格定论或人生预测；同一命局在不同传统体系下解读亦有差异。",
+  wealthTitle:"财运结构分析", wealthIntro:"财星（正财、偏财）在命局的结构，传统上视为财运倾向的描述性依据：",
+  peachTitle:"桃花星", peachNote:"桃花星为传统命理的人缘与情感文化符号，仅作结构描述：",
+  childTitle:"子女星与子女宫", childIntro:"传统以时柱为子女宫；男命以官杀为子女星，女命以食伤为子女星（传统说法）：",
+  deepNote:"以上均为传统命理的结构性描述，不构成财富数额、子女个数或情感事件的预测。",
+  exportBtn:"导出命书",
+  careerTitle:"事业分析", careerIntro:"官星（正官、七杀）与印星（正印、偏印）在命局的结构，传统上视为事业倾向的描述性依据：",
+  wealthDetail:"逐柱财运拆解", peachDetail:"桃花落柱", careerNote:"以上均为传统命理的结构性描述，不构成职位、财富数额或事业成败的预测。",
+  dayunSS:"（{ss}）",
+  dayunHead:"<th>大运干支</th><th>天干十神</th><th>支藏十神</th><th>支神关系</th><th>起运</th><th>传统说明</th>", careerRefTitle:"流年事业参考", careerRefIntro:"未来六年流年干支与命局的结构关系，传统上视为各年倾向的描述性依据：",
+  careerRefNote:"以上为流年干支的结构描述，不构成择吉建议或事件预测。",
+  refTableHead:"<th>年份</th><th>流年干支</th><th>天干十神</th><th>支藏十神</th><th>支神关系</th><th>岁运</th><th>传统倾向</th>",
+  c4t:"传统养生文化", c4s:"穴位图鉴 · 导引文化",
+  c5t:"今日黄历", c5s:"宜忌 · 彭祖百忌", c6t:"节气时令", c6s:"二十四节气 · 应季养生", c7t:"五行生活文化", c7s:"颜色 · 方位 · 数字", c8t:"关于本服务", c8s:"定位声明 · 使用说明",
+  cultureIntro:"穴位传统定位图鉴与导引术文化介绍。本模块为传统文化知识展示，不构成医疗指导或操作教程。",
+  artsTitle:"导引文化", mainPtsTitle:"主穴图鉴", extraPtsTitle:"更多穴位（传统定位）", artOrigin:"源流：", expand:"展开 ▾", collapse:"收起 ▴",
+  zhuqueTitle:"朱雀三啄（文化介绍）",
+  zhuqueIntro:"民间流传的自我穴位轻叩法，因动作模仿朱雀啄食而得名：五指指尖并拢，以轻快节奏轻叩特定部位。民间版本不一，常见版本涉及百会、印堂、膻中三穴，亦有印堂、耳后、承浆或天突等变体。以下仅介绍穴位传统定位与文化称谓。",
+  ptBaihui:"百会（GV20）· 头顶正中，两耳尖向上连线与头正中线交点 · 传统称「诸阳之会」",
+  ptYintang:"印堂 · 两眉头连线中点 · 传统称「命宫」",
+  ptDanzhong:"膻中（CV17）· 胸前正中，两乳头连线中点 · 传统称「气会」",
+  ptNote:"另有民间版本以天突（颈前胸骨上窝中央）、承浆（唇下凹陷）等穴配属，版本流变属民俗文化现象。",
+  cultureSafety:"传统民俗中提及的注意事项：孕妇、儿童、皮肤破损者不宜自行操作；有任何健康问题请咨询执业医师。",
+  cultureDisclaimer:"本模块为传统文化知识展示，穴位定位为传统文献记载，不构成诊断、治疗或操作指导。",
+  huangliTitle:"今日黄历", huangliIntro:"今日干支与建除十二值星，传统黄历的宜忌与彭祖百忌（传统民俗参考）：",
+  yiLabel:"宜", jiLabel:"忌", pengzuLabel:"彭祖百忌：", jianchengLabel:"建除：",
+  jieqiTitle:"节气时令", jieqiIntro:"二十四节气与时令养生提示（传统时令文化参考）：", currentJq:"当前节气", nextJq:"下一节气", seasonTea:"应季茶饮",
+  wuxingTitle:"五行生活文化", wuxingIntro:"传统五行文化中的颜色、方位与数字，仅作文化参考：", wxColor:"颜色", wxDir:"方位", wxNum:"数字",
+  aboutTitle:"关于本服务", aboutBody:"本服务为传统文化参考工具：八字详批基于传统五行与十神理论，六爻问卦为传统易学文化展示，养生茶与穴位图鉴均限于药食同源与文献知识。本服务不构成医疗诊断、治疗或用药建议；命理解读为传统理论描述，不构成对财富、子女、吉凶或任何具体事件的预测。请以文化兴趣与日常参考的态度使用。",
+  guaTitle:(g,gw,shi,ying)=>`${g} · ${gw}宫（${gwx0}）· 世爻${shi} 应爻${ying}`,
+  yijingCI:(gz)=>`卦辞（《周易》通行本）：「${gz}」`,
+  yaoTable:["爻位","爻象","纳干支","六亲","世应"],
+  movingNote:(mv,ben)=>`动爻：${mv}。变卦：<b style="color:var(--gold,#b08d57)">${ben}</b>。传统上动爻代表变化之机。`,
+  lyRead:(hasMv)=>`卦象解读（传统参考）：${hasMv?"有动爻，主变化与转机":"六爻安静，主渐进与守成"}。卦象显示所问之事有${hasMv?"变化发展":"平稳延续"}的倾向，仅供参考，不构成对具体事件的预测。`,
+  lyDisclaimer:"卦象为传统文化参考，不构成对具体事件的预测或承诺；本页面不收集任何个人信息。",
+  teaStructure:(max,min)=>`五行结构概览：旺「${max}」，弱或缺「${min||"无"}」。（仅作传统模型描述，不推断事件与健康结论）`,
+  teaGeneric:"五行结构概览：未排盘，按通用结构处理。（仅作传统模型描述）",
+  teaName:(t,m,d)=>`${t}<br>物料与日常泡饮量：${m}<br>冲泡方法：沸水焖泡 5–10 分钟，可反复冲泡至味淡，代茶频饮<br>饮用建议：日常适量饮用即可，不建议空腹大量饮用；口味不适即停止<br>传统说明：${d}，上述几味物料传统上多用于日常饮用`,
+  teaDisclaimer:"【固定人群提示与免责声明】孕妇、哺乳期女性、12 岁以下儿童、65 岁以上长者、慢性病患者、正在服药者、过敏体质者、术后恢复期者不建议自行饮用，请先咨询执业医师或药师。茶饮为日常饮品，不能替代药物与正规医疗；出现身体不适请及时到正规医院就诊。本内容为传统文化与生活方式参考，不构成诊断、治疗或用药建议。",
+  teaGenericName:"四时平和茶"
+},
+en: {
+  hTitle:"Traditional Culture Advisor", hSub:"Bazi Analysis · Liuyao Divination · Five-Element Tea",
+  notice:"This service is a traditional-culture reference only. It does not constitute medical advice, diagnosis, or prediction of specific events.",
+  c1t:"Bazi Analysis", c1s:"Free · Pillars, Elements, Ten Gods",
+  c2t:"Liuyao Divination", c2s:"One free cast per day",
+  c3t:"Five-Element Tea", c3s:"Herbal tea from edible herbs",
+  baziTitle:"Bazi Analysis (Free)", lbCal:"Calendar", optSolar:"Solar (Gregorian)",
+  optLunar:"Lunar (enter a negative month for leap months, e.g. -4 = leap 4th month)", lbY:"Birth year", lbY2:"(match the calendar above)",
+  lbM:"Birth month (solar)", lbD:"Birth day (solar)", lbH:"Birth hour (0–23)", lbG:"Gender", gM:"Male", gF:"Female",
+  btnBazi:"Cast & Analyze",
+  lyTitle:"Liuyao Divination (one free cast per day)", lyQLabel:"What happened recently (optional, cast seed)",
+  styleLabel:"Coin style: ", styleGold:"Gilded Gold", styleBronze:"Bronze Inscription", styleInk:"Ink Wash", tossBtn:"Shake & Cast",
+  analysisTitle2:"Direction reference for your matter", matterNote:"Regarding the matter you described, the hexagram structure suggests:", genericNote:"No specific matter entered — the hexagram structure itself suggests:", dirTitle:"Direction reference", analysisNote2:"These are traditional structural tendencies for reference only — not a prediction or promise about your matter.",
+  teaTitle:"Five-Element Tea", teaIntro:"A daily steeped herbal tea, matched to your bazi five-element structure, from the food-medicine homology list.",
+  teaBtn:"Generate tea from my bazi", teaBtn2:"Show a general tea",
+  empty:"Please fill in the full birth year, month, day and hour.",
+  libFail:"Calendar library (lunar-javascript) failed to load: chart casting is unavailable. Please check your network and refresh; the divination and tea modules are unaffected.",
+  lyUsed:"Today's free cast is used up. Come back tomorrow.",
+  lyLimit:"One free cast per day (recorded locally by date; clearing browser data resets it; enable cloud service for strict limits).",
+  teaNoBazi:"Please complete the bazi chart first, then generate the matching tea.",
+  dateLunar:(y,m,d,h,sY,sM,sD)=>`Input: lunar ${y}-${m}-${d} at ${h}:00, which is solar ${sY}-${sM}-${sD}.`,
+  dateSolar:(y,m,d,h,cY,cM,cD)=>`Input: solar ${y}-${m}-${d} at ${h}:00, which is lunar ${cY}-${cM}-${cD}.`,
+  dayMaster:(g,w)=>`Day Master: ${g} (${w}).`,
+  wxDist:"Five-element distribution (including hidden stems)",
+  wxNote:(a,b,c)=>`${a} is strong, ${b} is weak${c?", missing "+c:""}. This describes the traditional five-element model; no health or life inference is implied.`,
+  pillars:"Pillar-by-pillar notes (traditional)",
+  ssNote:"Ten-God personality notes are traditional tendencies, not definitive character judgments.",
+  teaTo:"See the matching tea →",
+  shengxiao:(sx,desc)=>`Zodiac: ${sx} · year branch ${yz0}<br>Nayin: year pillar ${ny0}, day pillar ${ny1}<br>Traditionally ${desc}. Nayin is a five-element image attached to the ganzhi year count, used for fun reference.`,
+  wangshuai:(level,deLing,mz,mzWx,dw,deDi,deShi,xi)=>`Day Master strength: ${level} (traditional model)<br>${deLing}: month branch ${mz} (${mzWx}); hidden stems: ${dw} appears ${deDi} times; peers: ${dw} appears ${deShi} times among the stems<br>Traditionally, balance is sought in: ${xi} — a theoretical note, not advice on luck or timing.`,
+  dayun:"Da Yun (Major Luck Cycles)", dayunNote:"(a ten-year stage; traditionally describes life phases, descriptive only)",
+  dayunNote2:"the ten-year environment, read alongside yearly lines",
+  liunian:(gz)=>`Current year (Liu Nian): ${gz}<br>Traditionally, the current year's ganzhi forms new five-element combinations with the natal chart — a cultural note, not a yearly fortune prediction.`,
+  zizuoTitle:"Zi Zuo (own stage)", kongwang:"Void (day-pillar xun kong): ",
+  shenshaTitle:"Shen Sha (spirit marks)",
+  analysisTitle:"Overall personality tendencies", analysisIntro:"The ten-god distribution across stems and hidden stems:", analysisNote:"These are traditional tendencies, not definitive character judgments or life predictions; different traditional schools read the same chart differently.",
+  wealthTitle:"Wealth Structure", wealthIntro:"The wealth stars (direct and indirect wealth) in the chart — traditionally a descriptive basis for wealth tendencies:",
+  peachTitle:"Peach Blossom Star", peachNote:"The peach blossom star is a traditional symbol of affinity and bonds — structural note only:",
+  childTitle:"Children Star & Palace", childIntro:"Traditionally the hour pillar is the children's palace; for men the officer stars are the children's stars, for women the output stars (traditional saying):",
+  deepNote:"All of the above are structural descriptions of traditional theory — not predictions of wealth amounts, child counts or relationship events.",
+  exportBtn:"Export report",
+  careerTitle:"Career Analysis", careerIntro:"The officer stars (direct and seal) and seal stars (direct and indirect) in the chart — traditionally a descriptive basis for career tendencies:",
+  wealthDetail:"Pillar-by-pillar wealth", peachDetail:"Peach blossom pillar", careerNote:"All of the above are structural descriptions — not predictions of positions, wealth amounts or career success.",
+  dayunSS:" ({ss})",
+  dayunHead:"<th>Ganzhi</th><th>Stem ten god</th><th>Branch ten gods</th><th>Branch relations</th><th>Starts</th><th>Traditional note</th>", careerRefTitle:"Yearly Career Reference", careerRefIntro:"The structure of the next six years' ganzhi against the chart — traditionally a descriptive basis for yearly tendencies:",
+  careerRefNote:"Structural description of yearly ganzhi — not auspicious-timing advice or event prediction.",
+  refTableHead:"<th>Year</th><th>Ganzhi</th><th>Stem ten god</th><th>Branch ten god</th><th>Branch relations</th><th>Major luck</th><th>Traditional tendency</th>",
+  c4t:"Traditional Wellness Culture", c4s:"Acupoint atlas · guiding arts",
+  c5t:"Daily Almanac", c5s:"Auspicious/inauspicious · Pengzu taboos", c6t:"Solar Terms", c6s:"24 terms · seasonal care", c7t:"Five-Element Culture", c7s:"Colors · directions · numbers", c8t:"About This Service", c8s:"Positioning · usage notes",
+  cultureIntro:"A cultural atlas of traditional acupoint locations and an introduction to guiding-body arts. This module is cultural knowledge display, not medical guidance.",
+  artsTitle:"Guiding Arts", mainPtsTitle:"Main Points Atlas", extraPtsTitle:"More Acupoints (traditional locations)", artOrigin:"Origin: ", expand:"Expand ▾", collapse:"Collapse ▴",
+  zhuqueTitle:"Zhuque Three Pecks (cultural note)",
+  zhuqueIntro:"A folk self-care tapping method named after a bird pecking for grain: fingertips held together, tapping specific spots in a light, brisk rhythm. Folk versions vary — the common trio is Baihui, Yintang and Danzhong; other versions pair Yintang with the area behind the ear or Chengjiang, or use Tiantu. Only the traditional locations and cultural titles are introduced here.",
+  ptBaihui:"Baihui (GV20) · on the vertex, where lines from both ear tips meet the midline · traditionally the gathering of all yang",
+  ptYintang:"Yintang · midpoint between the eyebrows · traditionally the 'life palace'",
+  ptDanzhong:"Danzhong (CV17) · center of the chest, midpoint between the nipples · traditionally the gathering of qi",
+  ptNote:"Other folk versions pair Tiantu (center of the suprasternal fossa) or Chengjiang (the dimple below the lip); such variations are a folk-cultural phenomenon.",
+  cultureSafety:"Traditional folk caution: not for pregnant women, children, or broken skin; consult a physician for any health concern.",
+  cultureDisclaimer:"This module is traditional-culture knowledge display; locations follow traditional sources — not diagnosis, treatment, or instruction.",
+  huangliTitle:"Daily Almanac", huangliIntro:"Today's ganzhi and the twelve duty-star, with traditional auspicious/inauspicious notes (folk reference):",
+  yiLabel:"Auspicious", jiLabel:"Inauspicious", pengzuLabel:"Pengzu taboo: ", jianchengLabel:"Duty star: ",
+  jieqiTitle:"Solar Terms", jieqiIntro:"The 24 solar terms with seasonal living notes (traditional seasonal culture):", currentJq:"Current term", nextJq:"Next term", seasonTea:"Seasonal tea",
+  wuxingTitle:"Five-Element Culture", wuxingIntro:"Colors, directions and numbers in traditional five-element culture — cultural reference only:", wxColor:"Colors", wxDir:"Directions", wxNum:"Numbers",
+  aboutTitle:"About This Service", aboutBody:"This service is a traditional-culture reference tool: bazi analysis follows traditional five-element and ten-god theory; liuyao is a display of traditional Yijing culture; teas and acupoint material stay within food-medicine homology and textual knowledge. Nothing here constitutes medical diagnosis, treatment or medication advice; chart readings are traditional descriptions — not predictions of wealth, children, fortune or specific events. Use it as cultural interest and daily reference.",
+  guaTitle:(g,gw,shi,ying)=>`${g} · ${gw} Palace (${gwx0}) · Shì line ${shi}, Yì line ${ying}`,
+  yijingCI:(gz)=>`Hexagram text (from the received Zhouyi): "${gz}"`,
+  yaoTable:["Line","Yao","Na Jia","Six Relatives","Shì/Yì"],
+  movingNote:(mv,ben)=>`Moving lines: ${mv}. Changed hexagram: <b style="color:var(--gold,#b08d57)">${ben}</b>. Traditionally moving lines mark the seed of change.`,
+  lyRead:(hasMv)=>`Reading (traditional reference): ${hasMv?"moving lines present — change and turning points":"all lines still — steady progress and preservation"}. The hexagram suggests a ${hasMv?"changing and developing":"steady and continuing"} tendency; for reference only, not a prediction of specific events.`,
+  lyDisclaimer:"Hexagrams are traditional-culture references, not predictions or promises about specific events; this page collects no personal data.",
+  teaStructure:(max,min)=>`Five-element overview: strong ${max}, weak or missing ${min||"none"}. (traditional-model description only; no event or health inference)`,
+  teaGeneric:"Five-element overview: no chart cast — using a general structure. (traditional-model description only)",
+  teaName:(t,m,d)=>`${t}<br>Daily amounts: ${m}<br>Steep with boiling water 5–10 min; re-steep until flavor fades; sip as tea through the day<br>Advice: drink in moderation daily; avoid drinking large amounts on an empty stomach; stop if you dislike the taste<br>Traditional note: ${d}; these herbs are traditionally used for daily drinking`,
+  teaDisclaimer:"[Who should consult a doctor first] Pregnant or breastfeeding women; children under 12; seniors 65+; people with chronic conditions; anyone on medication; people with allergies; those recovering from surgery. This tea is a daily beverage, not a substitute for medicine or proper care — see a hospital promptly for any discomfort. This is traditional-culture and lifestyle reference only, not diagnostic, treatment, or medication advice.",
+  teaGenericName:"Four-Season Balanced Tea"
+}};
+function t(k){ const v=I18N[LANG][k]; return (typeof v==="function")?v:v; }
+let yz0="",gwx0="",ny0="",ny1="";
+function setLang(l){
+  LANG=l; localStorage.setItem('wxa_lang',l);
+  $("btnZh").classList.toggle("on",l==="zh"); $("btnEn").classList.toggle("on",l==="en");
+  document.documentElement.lang = l==="zh"?"zh-CN":"en";
+  const map={hTitle:"hTitle",hSub:"hSub",notice:"notice",c1t:"c1t",c1s:"c1s",c2t:"c2t",c2s:"c2s",c3t:"c3t",c3s:"c3s",c4t:"c4t",c4s:"c4s",c5t:"c5t",c5s:"c5s",c6t:"c6t",c6s:"c6s",c7t:"c7t",c7s:"c7s",c8t:"c8t",c8s:"c8s",
+    baziTitle:"baziTitle",lbCal:"lbCal",optSolar:"optSolar",optLunar:"optLunar",lbY:"lbY",lbY2:"lbY2",lbM:"lbM",
+    lbD:"lbD",lbH:"lbH",lbG:"lbG",gM:"gM",gF:"gF",btnBazi:"btnBazi",lyTitle:"lyTitle",lyQLabel:"lyQLabel",tossBtn:"tossBtn",
+    teaTitle:"teaTitle",teaIntro:"teaIntro",teaBtn:"teaBtn",teaBtn2:"teaBtn2",cultureTitle:"cultureTitle",huangliTitle:"huangliTitle",jieqiTitle:"jieqiTitle",wuxingTitle:"wuxingTitle",aboutTitle:"aboutTitle"};
+  Object.entries(map).forEach(([id,k])=>{ if($(id)) $(id).textContent=I18N[l][k]; });
+  if($("baziOut").innerHTML) runBazi();
+  const cs=$("coinStyle");
+  if(cs){ cs.innerHTML=`<option value="gold">${t("styleGold")}</option><option value="bronze">${t("styleBronze")}</option><option value="ink">${t("styleInk")}</option>`; cs.value=coinStyle; }
+  if($("liuyaoOut").innerHTML&&lastCast) renderCoins(lastCast.casts,lastCast.lines); else renderShell();
+  if($("teaOut").innerHTML) runTeaFromBazi();
+  renderCulture();
+  renderHuangli();
+  renderJieqi();
+  renderWuxing();
+  renderAbout();
+  if($("lyLimit")) $("lyLimit").textContent=t("lyLimit");
+}
+
+/* ============ 通用工具 ============ */
+const $=id=>document.getElementById(id);
+function show(id){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show')); $(id).classList.add('show'); }
+
+/* ============ 模块一：八字排盘（lunar-javascript） ============ */
+const GAN="甲乙丙丁戊己庚辛壬癸", WXG={甲:"木",乙:"木",丙:"火",丁:"火",戊:"土",己:"土",庚:"金",辛:"金",壬:"水",癸:"水"};
+const WXEN={金:"Metal",木:"Wood",水:"Water",火:"Fire",土:"Earth"};
+const DZ="子丑寅卯辰巳午未申酉戌亥", WXD={子:"水",丑:"土",寅:"木",卯:"木",辰:"土",巳:"火",午:"火",未:"土",申:"金",酉:"金",戌:"土",亥:"水"};
+const CANG={子:["癸"],丑:["己","癸","辛"],寅:["甲","丙","戊"],卯:["乙"],辰:["戊","乙","癸"],巳:["丙","戊","庚"],午:["丁","己"],未:["己","丁","乙"],申:["庚","壬","戊"],酉:["辛"],戌:["戊","辛","丁"],亥:["壬","甲"]};
+const SHENG={"金":"水","水":"木","木":"火","火":"土","土":"金"}, KE={"金":"木","木":"土","土":"水","水":"火","火":"金"};
+const GAN_DESC={
+  甲:{zh:"阳木，传统上象征参天大树，主仁直",en:"Jia: a Yang Wood, traditionally a great tree — uprightness"},
+  乙:{zh:"阴木，传统上象征花草藤蔓，主柔韧",en:"Yi: a Yin Wood, traditionally vines and flowers — flexibility"},
+  丙:{zh:"阳火，传统上象征太阳，主热情",en:"Bing: a Yang Fire, traditionally the sun — warmth"},
+  丁:{zh:"阴火，传统上象征灯烛，主细腻",en:"Ding: a Yin Fire, traditionally a lamp — refinement"},
+  戊:{zh:"阳土，传统上象征高山城墙，主厚重",en:"Wu: a Yang Earth, traditionally a mountain wall — steadiness"},
+  己:{zh:"阴土，传统上象征田园沃土，主包容",en:"Ji: a Yin Earth, traditionally fertile field — tolerance"},
+  庚:{zh:"阳金，传统上象征刀剑矿石，主刚毅",en:"Geng: a Yang Metal, traditionally a blade — resolve"},
+  辛:{zh:"阴金，传统上象征珠玉首饰，主精致",en:"Xin: a Yin Metal, traditionally jewelry — precision"},
+  壬:{zh:"阳水，传统上象征江河奔流，主智慧",en:"Ren: a Yang Water, traditionally rivers — insight"},
+  癸:{zh:"阴水，传统上象征雨露甘霖，主灵秀",en:"Gui: a Yin Water, traditionally dew — nimbleness"}};
+const DZ_DESC={
+  子:{zh:"正北，冬至所在，传统上主收藏与潜藏",en:"Zi: due north, winter solstice — storage and seclusion"},
+  丑:{zh:"东北，寒气将尽，传统上主孕育之始",en:"Chou: cold yielding — beginnings of gestation"},
+  寅:{zh:"东北立春，万物初动，传统上主生发",en:"Yin: spring rising — growth"},
+  卯:{zh:"正东，春分所在，传统上主舒展",en:"Mao: due east, spring equinox — unfolding"},
+  辰:{zh:"东南，湿土之库，传统上主过渡与蓄积",en:"Chen: damp-earth store — transition and reserve"},
+  巳:{zh:"东南立夏，火气渐盛，传统上主明丽",en:"Si: summer rising — brightness"},
+  午:{zh:"正南，夏至所在，传统上主长养与盛极",en:"Wu: due south, summer solstice — fullness"},
+  未:{zh:"西南，热土生金，传统上主酝酿",en:"Wei: warm earth begetting metal — maturation"},
+  申:{zh:"西南立秋，金气渐肃，传统上主收敛",en:"Shen: autumn gathering — restraint"},
+  酉:{zh:"正西，秋分所在，传统上主成熟与清肃",en:"You: due west, autumn equinox — ripening"},
+  戌:{zh:"西北，寒凉之库，传统上主收纳",en:"Xu: cold-store — containment"},
+  亥:{zh:"正北立冬，水气当令，传统上主闭藏",en:"Hai: due north, winter onset — closing"}};
+const SHISHEN_DESC={
+  比肩:{zh:"比肩，传统上多主独立自主、竞争与合作之象",en:"peer star — independence, rivalry and cooperation"},
+  劫财:{zh:"劫财，传统上多主交际应变、资源流动之象",en:"rob wealth — sociability and resource flow"},
+  食神:{zh:"食神，传统上多主才思表达、技艺流露之象",en:"eating god — expression and skill"},
+  伤官:{zh:"伤官，传统上多主才情外露、打破常规之象",en:"harming officer — talent beyond convention"},
+  偏财:{zh:"财星，传统上多主资源经营、务实进取之象",en:"indirect wealth — resources and pragmatism"},
+  正财:{zh:"正财，传统上多主稳定积累、量入为出之象",en:"direct wealth — steady accumulation"},
+  七杀:{zh:"七杀，传统上多主魄力担当、压力与约束并存之象",en:"seal star — drive under pressure"},
+  正官:{zh:"正官，传统上多主规矩秩序、责任与名望之象",en:"officer star — order, duty and standing"},
+  偏印:{zh:"偏印，传统上多主独特思维、学问与灵感之象",en:"indirect seal — distinctive thinking and study"},
+  正印:{zh:"正印，传统上多主庇护学习、贵人与文书之象",en:"direct seal — protection, learning and patrons"}};
+const YINYANG={甲:1,乙:0,丙:1,丁:0,戊:1,己:0,庚:1,辛:0,壬:1,癸:0};
+const SX_DESC={鼠:{zh:"机敏与储粮之象",en:"agility and storing"},牛:{zh:"勤恳与踏实之象",en:"diligence and steadiness"},虎:{zh:"威仪与开创之象",en:"majesty and pioneering"},兔:{zh:"温和与细腻之象",en:"gentleness and nuance"},龙:{zh:"变化与担当之象",en:"change and responsibility"},蛇:{zh:"洞察与沉静之象",en:"insight and calm"},马:{zh:"行动与奔放之象",en:"action and freedom"},羊:{zh:"和顺与耐性之象",en:"harmony and patience"},猴:{zh:"灵巧与变通之象",en:"nimbleness and adaptability"},鸡:{zh:"守时与精勤之象",en:"punctuality and diligence"},狗:{zh:"忠厚与护卫之象",en:"loyalty and guardianship"},猪:{zh:"圆融与福泽之象",en:"ease and fortune"}};
+
+/* 导引文化条目（含动作分解图解） */
+const ARTS=[
+  {id:"zhuque", name:{zh:"朱雀三啄",en:"Zhuque Three Pecks"},
+    desc:{zh:"民间流传的自我穴位轻叩法，因动作模仿朱雀啄食而得名：五指指尖并拢，轻快节奏轻叩特定部位。民间版本不一，常见版本涉及百会、印堂、膻中三穴。",
+          en:"A folk tapping method named after a bird pecking: fingertips together, tapping spots in a light brisk rhythm. Folk versions vary — the common trio is Baihui, Yintang and Danzhong."},
+    acts:[{n:{zh:"一啄·百会",en:"1st · Baihui"},d:{zh:"头顶正中，两耳尖向上连线交点",en:"vertex, where lines from both ear tips meet"}},
+          {n:{zh:"二啄·印堂",en:"2nd · Yintang"},d:{zh:"两眉头连线中点",en:"midpoint between the eyebrows"}},
+          {n:{zh:"三啄·膻中",en:"3rd · Danzhong"},d:{zh:"两乳头连线中点，胸口正中",en:"midpoint between the nipples, chest center"}}]},
+  {id:"wuqin", name:{zh:"五禽戏",en:"Five Animal Frolics"},
+    desc:{zh:"东汉华佗编创的仿生导引法，模仿虎、鹿、熊、猿、鸟五种动物的动作姿态。《后汉书》载华佗语：「体有不快，起作一禽之戏，怡而汗出。」开创了仿生导引的先河。",
+          en:"A bio-mimicking guiding art attributed to Hua Tuo (Eastern Han), imitating tiger, deer, bear, ape and bird. The Book of Later Han quotes Hua Tuo: 'when the body is unwell, play one beast's frolic until pleased and sweating' — it pioneered biomimetic guiding."},
+    acts:[{n:{zh:"虎戏",en:"Tiger"},d:{zh:"传统上取虎之威猛扑击之势，舒筋强骨",en:"traditionally the tiger's pounce — stretching sinews and strengthening bones"}},
+          {n:{zh:"鹿戏",en:"Deer"},d:{zh:"传统上取鹿之轻盈舒展，伸筋通络",en:"traditionally the deer's lightness — extending sinews and opening channels"}},
+          {n:{zh:"熊戏",en:"Bear"},d:{zh:"传统上取熊之沉稳厚重，健脾胃",en:"traditionally the bear's steadiness — toning the middle"}},
+          {n:{zh:"猿戏",en:"Ape"},d:{zh:"传统上取猿之灵巧攀援，敏思虑",en:"traditionally the ape's nimbleness — quickening thought"}},
+          {n:{zh:"鸟戏",en:"Bird"},d:{zh:"传统上取鸟之展翅轻翔，轻关节",en:"traditionally the bird's spread wings — lightening the joints"}}]},
+  {id:"baduan", name:{zh:"八段锦",en:"Eight Brocades"},
+    desc:{zh:"宋代创编的导引术，「八」指八个动作，「锦」如织锦般连绵不断。南宋晁公武《郡斋读书志》已见其名；后世衍生坐式、立式、南北文武诸流派，是流传最广的导引功法之一。",
+          en:"A guiding art created in the Song dynasty — eight movements woven like brocade. Recorded by Chao Gongwu in the Southern Song; later spawned seated, standing, southern and northern schools — among the most widespread guiding arts."},
+    acts:[{n:{zh:"两手托天理三焦",en:"Holding up the sky"},d:{zh:"传统上取上举舒展之势，舒展三焦",en:"traditionally an upward stretch — extending the three burners"}},
+          {n:{zh:"左右开弓似射雕",en:"Drawing the bow"},d:{zh:"传统上取开弓射箭之式，舒展胸胁",en:"traditionally the bow-drawing pose — opening the chest and ribs"}},
+          {n:{zh:"调理脾胃须单举",en:"Lifting for digestion"},d:{zh:"传统上取单手上托之式，调理中焦",en:"traditionally one-hand lift — regulating the middle"}},
+          {n:{zh:"五劳七伤往后瞧",en:"Looking back"},d:{zh:"传统上取回顾之式，舒缓颈项",en:"traditionally a backward glance — easing the neck"}},
+          {n:{zh:"摇头摆尾去心火",en:"Swaying the tail"},d:{zh:"传统上取摇身摆尾之势，降心火",en:"traditionally swaying the body — clearing heart fire"}},
+          {n:{zh:"两手攀足固肾腰",en:"Reaching the feet"},d:{zh:"传统上取前屈攀足之式，固肾腰",en:"traditionally bending to reach the feet — steadying the kidney and lower back"}},
+          {n:{zh:"攒拳怒目增气力",en:"Clenching the fist"},d:{zh:"传统上取怒目攥拳之式，增气力",en:"traditionally clenching with glaring eyes — building strength"}},
+          {n:{zh:"背后七颠百病消",en:"Heel raise"},d:{zh:"传统上取颠足之式，振奋阳气",en:"traditionally raising the heels — lifting yang"}}]},
+  {id:"liuzijue", name:{zh:"六字诀",en:"Six Healing Sounds"},
+    desc:{zh:"以呼吸吐纳为主要手段的传统健身法，源流可追溯到《吕氏春秋》《庄子》的呼吸养生记载。六个字音（嘘、呵、呼、呬、吹、嘻）传统上各与脏腑相应，属吐纳导引一脉。",
+          en:"A traditional method centered on breathing, traced to the Lüshi Chunqiu and Zhuangzi. Six syllable-sounds are traditionally paired with organs — a breathing-guided lineage of arts."},
+    acts:[{n:{zh:"嘘字·肝",en:"Xu · Liver"},d:{zh:"传统上对应肝气之吐纳",en:"traditionally paired with liver qi"}},
+          {n:{zh:"呵字·心",en:"He · Heart"},d:{zh:"传统上对应心气之吐纳",en:"traditionally paired with heart qi"}},
+          {n:{zh:"呼字·脾",en:"Hu · Spleen"},d:{zh:"传统上对应脾气之吐纳",en:"traditionally paired with spleen qi"}},
+          {n:{zh:"呬字·肺",en:"Si · Lung"},d:{zh:"传统上对应肺气之吐纳",en:"traditionally paired with lung qi"}},
+          {n:{zh:"吹字·肾",en:"Chui · Kidney"},d:{zh:"传统上对应肾气之吐纳",en:"traditionally paired with kidney qi"}},
+          {n:{zh:"嘻字·三焦",en:"Xi · Triple Burner"},d:{zh:"传统上对应三焦之吐纳",en:"traditionally paired with the triple burner"}}]},
+  {id:"xiongjing", name:{zh:"熊经鸟申",en:"Bear Hanging & Bird Stretching"},
+    desc:{zh:"导引术最早的文字记载，见《庄子·刻意》：「吹呴呼吸，吐故纳新，熊经鸟申，为寿而已矣。」模仿熊攀树、鸟伸展的姿态，是仿生导引之祖。",
+          en:"The earliest textual record of guiding, in Zhuangzi's 'Deliberate': 'breathe out and in, discard the old and take in the new, hang like a bear, stretch like a bird — thus longevity.' The ancestor of biomimetic guiding."},
+    acts:[{n:{zh:"熊经",en:"Bear hanging"},d:{zh:"模仿熊攀树悬吊之姿，传统上主舒筋",en:"imitating a bear climbing — traditionally stretching sinews"}},
+          {n:{zh:"鸟申",en:"Bird stretching"},d:{zh:"模仿鸟展翅伸展之姿，传统上主通利",en:"imitating a bird spreading wings — traditionally quickening flow"}},
+          {n:{zh:"吐故纳新",en:"Discarding old, taking new"},d:{zh:"呼吸吐纳之法，《庄子》所谓「吹呴呼吸」",en:"the breathing method Zhuangzi calls 'breathing out and in'"}}]},
+  {id:"mawangdui", name:{zh:"马王堆导引术",en:"Mawangdui Guiding Art"},
+    desc:{zh:"1972 年长沙马王堆汉墓出土帛画《导引图》，为现存最早的导引图谱，绘有四十余幅导引图式，含仿生动作与行气吐纳，是导引术研究的珍贵实物。",
+          en:"The silk painting 'Chart of Guiding' excavated in 1972 from the Mawangdui Han tomb in Changsha — the earliest extant guiding chart, with over forty figures of biomimetic and breath-guided movements."},
+    acts:[{n:{zh:"仿生图式",en:"Biomimetic figures"},d:{zh:"帛画四十余幅图式，含龙登、鹤舞等仿生动作",en:"over forty figures incl. dragon-rising and crane-dance"}},
+          {n:{zh:"行气吐纳",en:"Breath guidance"},d:{zh:"图中「仰呼」等行气导引之法",en:"breath methods such as 'looking up and exhaling'"}},
+          {n:{zh:"器械辅助",en:"Instrument-assisted"},d:{zh:"图中有盘、棍、球、袋四种器械辅助行功",en:"four instruments — plate, rod, ball and bag"}}]},
+  {id:"zhangjiashan", name:{zh:"张家山引书",en:"Zhangjiashan Bamboo Guide"},
+    desc:{zh:"1984 年湖北江陵张家山汉墓出土竹简《引书》，与《导引图》一图一文互证，记载「引膝痛」「引腰痛」等导引治病之法，表明汉代已有「导引处方」。",
+          en:"The bamboo-slip 'Guide' excavated in 1984 from Zhangjiashan, Hubei — text and chart cross-evidencing; prescribes guiding for knee and back pain, showing Han-era 'guiding prescriptions'."},
+    acts:[{n:{zh:"引膝痛",en:"Guiding knee pain"},d:{zh:"《引书》治膝痛的导引之法",en:"the guiding cure for knee pain in the Guide"}},
+          {n:{zh:"引腰痛",en:"Guiding back pain"},d:{zh:"《引书》治腰痛的导引之法",en:"the guiding cure for back pain"}},
+          {n:{zh:"导引处方",en:"Guiding prescriptions"},d:{zh:"按病症给导引之法，汉代已有「导引处方」",en:"prescriptions by ailment — Han-era guiding prescriptions"}}]},
+  {id:"baopuzi", name:{zh:"抱朴子导引",en:"Baopuzi Guiding Arts"},
+    desc:{zh:"东晋葛洪《抱朴子》记载九式导引术；书中记其师承者从华佗受五禽之戏，「以代导引，犹得百岁」，为导引文献的重要篇章。",
+          en:"Ge Hong's Eastern Jin 'Baopuzi' records nine guiding forms; its narrator learned the Five Animal Frolics from Hua Tuo, 'replacing guiding with it, lived to a hundred' — a key guiding text."},
+    acts:[{n:{zh:"九式导引",en:"Nine guiding forms"},d:{zh:"《抱朴子》所载九式导引术",en:"the nine guiding forms recorded in Baopuzi"}},
+          {n:{zh:"五禽之戏",en:"Five Animal Frolics"},d:{zh:"记师承华佗五禽戏者「以代导引，犹得百岁」",en:"records a disciple of Hua Tuo living to a hundred on the frolics"}},
+          {n:{zh:"导引疗未患之疾",en:"Guiding before illness"},d:{zh:"葛洪称「导引疗未患之疾，通不和之气」",en:"Ge Hong: guiding treats illness before it arises"}}]},
+  {id:"yangxing", name:{zh:"养性延命录导引",en:"Nourishing Life Anthology"},
+    desc:{zh:"南朝陶弘景《养性延命录》为历史上第一部导引资料专辑，辑录最早的华佗五禽戏诀，并著《导引养生图》一卷（已佚）。",
+          en:"Tao Hongjing's Southern Dynasties 'Nourishing Life' — the first anthology of guiding materials, preserving the earliest Five Animal verses and a (lost) guiding chart."},
+    acts:[{n:{zh:"五禽戏诀",en:"Five Animal verses"},d:{zh:"辑录最早的华佗五禽戏诀文",en:"the earliest verses of the Five Animal Frolics"}},
+          {n:{zh:"导引养生图",en:"Nourishing chart"},d:{zh:"陶弘景著《导引养生图》一卷（已佚）",en:"Tao Hongjing's guiding chart (lost)"}},
+          {n:{zh:"养性延命",en:"Nourishing nature"},d:{zh:"「养性延命」为导引养生之纲领",en:"'nourishing nature to extend life' — the guiding creed"}}]},
+  {id:"chaoshi", name:{zh:"巢氏宣导法",en:"Chaoshi Guiding Methods"},
+    desc:{zh:"隋代巢元方《诸病源候论》论述一千七百余种病候并附「养生方导引法」，后由清人廖平辑录增补命名《巢氏宣导法》，导引治病之法多达三百七十余条。",
+          en:"Chao Yuanfang's Sui 'Treatise on Disease Origins' appended guiding prescriptions to 1,700+ disease patterns; later compiled by Liao Ping as the 'Chaoshi Guiding Methods' — over 370 guiding cures."},
+    acts:[{n:{zh:"养生方导引法",en:"Nourishment guiding prescriptions"},d:{zh:"《诸病源候论》附于千七百余种病候之后",en:"appended to 1,700+ disease patterns"}},
+          {n:{zh:"巢氏宣导法",en:"Chaoshi methods"},d:{zh:"廖平辑录增补，治病导引法三百七十余条",en:"Liao Ping's compilation — 370+ guiding cures"}},
+          {n:{zh:"按症施引",en:"By-symptom guiding"},d:{zh:"每种病候附相应导引法",en:"a guiding method for each disease pattern"}}]},
+  {id:"huangting", name:{zh:"黄庭五脏导引",en:"Yellow Court Organ Guiding"},
+    desc:{zh:"唐代胡愔《黄庭内景五脏六腑图》将导引与病理、时令、药物治疗结合，并提出上中下三丹田概念，属导引与道教养生交汇之作。",
+          en:"Hu Yin's Tang 'Yellow Court: Organs Chart' joined guiding with pathology, seasons and herbs, and introduced the three dantian — a meeting point of guiding and Daoist nourishment."},
+    acts:[{n:{zh:"脏腑导引",en:"Organ guiding"},d:{zh:"按五脏六腑分别施以导引",en:"guiding by the six organs"}},
+          {n:{zh:"时令结合",en:"Seasonal"},d:{zh:"导引与时令季节相结合",en:"combined with the seasons"}},
+          {n:{zh:"三丹田",en:"Three dantian"},d:{zh:"提出上中下三丹田概念",en:"introduces the three dantian"}}]},
+  {id:"tianzhu", name:{zh:"天竺按摩法",en:"Tianzhu Massage Method"},
+    desc:{zh:"孙思邈《备急千金要方·养性》所载「天竺国按摩法」，为导引与西域按摩术合流之作，属唐代养生文献中的外来融合功法。",
+          en:"The 'Tianzhu (Indian) Massage' recorded in Sun Simiao's 'Qianjin Yaofang' — guiding merged with Western massage, a Tang-dynasty fusion art."},
+    acts:[{n:{zh:"天竺按摩十八式",en:"18 Indian forms"},d:{zh:"《千金要方》所载西域按摩导引之法",en:"the Western massage-guiding of the Qianjin Yaofang"}},
+          {n:{zh:"屈伸导引",en:"Flexing and extending"},d:{zh:"以肢体屈伸俯仰为基本式",en:"flexing, extending, bowing and leaning"}},
+          {n:{zh:"导引合流",en:"Guiding and massage"},d:{zh:"导引与西域按摩术合流之作",en:"guiding merged with Western massage"}}]},
+  {id:"laozi", name:{zh:"老子按摩法",en:"Laozi Massage Method"},
+    desc:{zh:"孙思邈《备急千金要方·养性》所载导引按摩法，与天竺按摩法并见，为唐代养生文献中流传较广的自我导引按摩体系之一。",
+          en:"The 'Laozi Massage' also recorded in Sun Simiao's 'Qianjin Yaofang', appearing alongside the Tianzhu method — one of the most widespread self-guiding systems of Tang nourishment literature."},
+    acts:[{n:{zh:"老子按摩法",en:"Laozi massage"},d:{zh:"《千金要方·养性》所载自我导引按摩体系",en:"the self-massage guiding system of the Qianjin Yaofang"}},
+          {n:{zh:"按症选式",en:"By ailment"},d:{zh:"传统上按不适之处选取按摩导引之式",en:"traditionally choosing forms by discomfort"}},
+          {n:{zh:"与天竺法并传",en:"Alongside Tianzhu"},d:{zh:"与天竺按摩法并见，为唐代养生代表",en:"recorded alongside the Indian method — a Tang representative"}}]},
+  {id:"taiqing", name:{zh:"太清导引诸法",en:"Taiqing Guiding Arts"},
+    desc:{zh:"唐代《太清导引养生经》收录赤松子导引法、宁封子导引法、虾蟆行气法、彭祖卧引法、王子乔导引法、道林导引要旨等多种导引术，为导引文献的集成之作。",
+          en:"The Tang 'Taiqing Guiding Classics' compiled multiple arts — Chisongzi, Ningfengzi, the Toad Breathing, Pengzu's Reclining Pull, Prince Qiao and Daolin methods — an anthology of guiding literature."},
+    acts:[{n:{zh:"赤松子导引法",en:"Chisongzi guiding"},d:{zh:"《太清导引养生经》收录",en:"preserved in the Taiqing classics"}},
+          {n:{zh:"彭祖卧引法",en:"Pengzu reclining pull"},d:{zh:"卧姿导引之代表",en:"the representative reclining-pull art"}},
+          {n:{zh:"虾蟆行气法",en:"Toad breathing"},d:{zh:"仿蛤蟆行气吐纳之式",en:"imitating the toad's breathing"}},
+          {n:{zh:"道林导引要旨",en:"Daolin essentials"},d:{zh:"导引诸法之纲领",en:"the essentials of the guiding arts"}}]},
+  {id:"shiliu", name:{zh:"十六段锦",en:"Sixteen Brocades"},
+    desc:{zh:"八段锦系统的衍生功法（同谱系另有四段锦、六段锦、二十四段锦），以坐式扩展为十六段连贯套路，属导引套路谱系中的同源分支。",
+          en:"A derivative of the Eight Brocades system (sibling arts include four, six and twenty-four brocades) — sixteen linked seated movements, a branch of the same guiding lineage."},
+    acts:[{n:{zh:"坐式十六段",en:"Seated sixteen"},d:{zh:"坐式连贯套路十六段",en:"sixteen linked seated movements"}},
+          {n:{zh:"八段锦谱系",en:"Brocade lineage"},d:{zh:"与四段锦、六段锦、二十四段锦同谱系",en:"sibling of four, six and twenty-four brocades"}},
+          {n:{zh:"文八段锦",en:"Literary brocade"},d:{zh:"文人练养之柔和流派",en:"the gentle literary school"}}]},
+  {id:"shier", name:{zh:"十二段锦",en:"Twelve Brocades"},
+    desc:{zh:"八段锦系统的衍生功法，同样以连贯套路为特色，分坐式练习。一说为坐功八段锦的扩展，一说独立成篇，属导引套路谱系中的同源分支。",
+          en:"A sibling art of the Eight Brocades system — twelve linked movements, usually seated. Either an expansion of seated brocades or an independent text, a branch of the same guiding lineage."},
+    acts:[{n:{zh:"坐功十二段",en:"Seated twelve"},d:{zh:"坐式连贯套路十二段",en:"twelve linked seated movements"}},
+          {n:{zh:"坐八段扩展",en:"Seated eight expanded"},d:{zh:"一说为坐功八段锦之扩展成篇",en:"said to expand the seated Eight Brocades"}},
+          {n:{zh:"导引同源",en:"Same lineage"},d:{zh:"属导引套路谱系同源分支",en:"a branch of the same guiding lineage"}}]},
+  {id:"yijin", name:{zh:"易筋经",en:"Muscle/Tendon Changing Classic"},
+    desc:{zh:"相传萌芽于秦汉方仙道养生术，唐宋间渐趋完善，明代流传于社会。以「易筋」「洗髓」为名的导引功法，长期在民间与少林武术传统中流传。",
+          en:"A guiding classic said to sprout in Qin-Han immortality practices, refined through Tang-Song and spread in the Ming. Passed down in folk and Shaolin traditions under the names of tendon-changing and marrow-washing."},
+    acts:[{n:{zh:"韦陀献杵",en:"Weituo offering the pestle"},d:{zh:"易筋经代表性式名之一",en:"a signature form name of the classic"}},
+          {n:{zh:"横担六合",en:"Bearing the six"},d:{zh:"上肢横担之式",en:"the arms-bearing-across pose"}},
+          {n:{zh:"倒拽九牛",en:"Dragging nine oxen"},d:{zh:"发力拽拉之式",en:"the forceful pulling pose"}},
+          {n:{zh:"易筋洗髓",en:"Changing sinews, washing marrow"},d:{zh:"「易筋」「洗髓」二经并传",en:"the tendon-changing and marrow-washing classics passed together"}}]},
+  {id:"taiji", name:{zh:"太极拳",en:"Taijiquan"},
+    desc:{zh:"结合阴阳五行与中医经络学说的导引吐纳功法，动作柔缓连绵。2006 年被列入首批国家非物质文化遗产名录，是传统导引文化在当代的典型代表。",
+          en:"A slow, continuous guiding art combining yin-yang, five phases and meridian theory. Listed in the first batch of national intangible cultural heritage in 2006 — a living heir of traditional guiding culture."},
+    acts:[{n:{zh:"起势",en:"Opening"},d:{zh:"传统上取中正安舒之始",en:"traditionally the upright, settled beginning"}},
+          {n:{zh:"云手",en:"Cloud hands"},d:{zh:"传统上取连绵如云之手式",en:"traditionally continuous as clouds"}},
+          {n:{zh:"揽雀尾",en:"Grasping the sparrow's tail"},d:{zh:"传统上取掤捋挤按之综合",en:"traditionally the combined peng-lü-ji-an"}},
+          {n:{zh:"收势",en:"Closing"},d:{zh:"传统上取归元收合之终",en:"traditionally the return to source"}}]},
+  {id:"poomand", name:{zh:"婆罗门导引十二法",en:"Brahmin Guiding Twelve"},
+    desc:{zh:"明代高濂《遵生八笺》收录，源自天竺（印度）导引传统的十二法导引，为外来养生文化融入明代养生文献的代表。",
+          en:"Preserved in Gao Lian's Ming 'Eight Leaves of Nourishing Life' — twelve methods from the Indian guiding tradition, a representative of foreign arts entering Ming nourishment literature."},
+    acts:[{n:{zh:"婆罗门十二法",en:"Twelve Brahmin forms"},d:{zh:"《遵生八笺》收录的天竺导引十二法",en:"twelve Indian guiding forms of the Eight Leaves"}},
+          {n:{zh:"外来融合",en:"Foreign fusion"},d:{zh:"外来养生文化融入明代养生文献",en:"foreign arts entering Ming nourishment literature"}},
+          {n:{zh:"遵生八笺",en:"Eight Leaves"},d:{zh:"高濂养生文献集成",en:"Gao Lian's nourishment anthology"}}]},
+  {id:"zhuangzhuang", name:{zh:"站桩",en:"Standing Stake Practice"},
+    desc:{zh:"静态导引的代表性功法，以静止站立姿势调息养气，是多种传统武术功法的共同基础。传统上强调「静中求动」，属导引中「行气」一脉。",
+          en:"A representative static guiding art — standing still to regulate breath, the shared foundation of many traditional martial arts. Tradition seeks movement within stillness, belonging to the breath-led lineage."},
+    acts:[{n:{zh:"无极桩",en:"Wuji stake"},d:{zh:"传统上取松沉圆融之静桩",en:"traditionally the loose, sinking, rounded stake"}},
+          {n:{zh:"浑圆桩",en:"Hunyuan stake"},d:{zh:"传统上取抱圆守中之势",en:"traditionally the rounded-holding, centered stance"}},
+          {n:{zh:"三体式",en:"Santi stance"},d:{zh:"传统武术功法之基础桩式",en:"the foundational stake of traditional martial arts"}}]},
+];
+
+/* 穴位图鉴扩充（传统定位，文化展示） */
+const EXTRA_PTS=[
+  {id:"zusanli", name:{zh:"足三里",en:"Zusanli"}, loc:{zh:"犊鼻穴下3寸，胫骨外侧一横指",en:"3 cun below Dubi, one finger-breadth lateral to the tibia"},
+    trad:{zh:"传统称「长寿穴」，属足阳明胃经",en:"traditionally the 'longevity point', stomach meridian"}},
+  {id:"yongquan", name:{zh:"涌泉",en:"Yongquan"}, loc:{zh:"足底前1/3凹陷处",en:"center depression of the front third of the sole"},
+    trad:{zh:"足少阴肾经井穴，传统称「肾经源头」",en:"well point of the kidney meridian, the 'source of kidney qi'"}},
+  {id:"hegu", name:{zh:"合谷",en:"Hegu"}, loc:{zh:"手背第1、2掌骨间凹陷处",en:"depression between the 1st and 2nd metacarpals on the back of the hand"},
+    trad:{zh:"传统称「止痛要穴」，属手阳明大肠经",en:"traditionally the 'pain-relief point', large-intestine meridian"}},
+  {id:"taichong", name:{zh:"太冲",en:"Taichong"}, loc:{zh:"足背第1、2跖骨间凹陷处",en:"depression between the 1st and 2nd metatarsals on the dorsum"},
+    trad:{zh:"足厥阴肝经原穴，传统称「消气穴」",en:"source point of the liver meridian, traditionally the 'qi-dispersing point'"}},
+  {id:"sanyinjiao", name:{zh:"三阴交",en:"Sanyinjiao"}, loc:{zh:"内踝尖上3寸，胫骨内侧后缘",en:"3 cun above the medial ankle, posterior edge of the tibia"},
+    trad:{zh:"足太阴脾经穴，传统称「妇科三经之会」",en:"spleen meridian point, traditionally the meeting of three yin meridians"}},
+  {id:"guanyuan", name:{zh:"关元",en:"Guanyuan"}, loc:{zh:"脐下3寸",en:"3 cun below the navel"},
+    trad:{zh:"传统称「元气之根」，属任脉",en:"traditionally the 'root of primal qi', conception meridian"}},
+  {id:"qihai", name:{zh:"气海",en:"Qihai"}, loc:{zh:"脐下1.5寸",en:"1.5 cun below the navel"},
+    trad:{zh:"传统称「气之海」，属任脉",en:"traditionally the 'sea of qi', conception meridian"}},
+  {id:"shenque", name:{zh:"神阙",en:"Shenque"}, loc:{zh:"肚脐正中",en:"center of the navel"},
+    trad:{zh:"传统称「先天之本」，属任脉",en:"traditionally the 'innate root', conception meridian"}},
+  {id:"mingmen", name:{zh:"命门",en:"Mingmen"}, loc:{zh:"第2腰椎棘突下凹陷处",en:"depression below the spinous process of L2"},
+    trad:{zh:"传统称「生命之门」，属督脉",en:"traditionally the 'gate of life', governing meridian"}},
+  {id:"shenshu", name:{zh:"肾俞",en:"Shenshu"}, loc:{zh:"第2腰椎棘突旁开1.5寸",en:"1.5 cun lateral to the L2 spinous process"},
+    trad:{zh:"足太阳膀胱经穴，传统称「肾之背俞」",en:"bladder meridian point, the kidney's back-shu point"}},
+  {id:"fengchi", name:{zh:"风池",en:"Fengchi"}, loc:{zh:"枕骨下两侧凹陷处",en:"depressions flanking the occiput"},
+    trad:{zh:"足少阳胆经穴，传统称「风邪出入之门户」",en:"gallbladder meridian point, traditionally the gateway of wind"}},
+  {id:"jianjing", name:{zh:"肩井",en:"Jianjing"}, loc:{zh:"大椎与肩峰连线中点",en:"midpoint between Dazhui and the acromion"},
+    trad:{zh:"足少阳胆经穴，传统称「肩上之井」",en:"gallbladder meridian point, traditionally the 'well on the shoulder'"}}];
+
+/* 六亲动爻的传统方向描述 */
+const LQ_DIR={
+  兄弟:{zh:"兄弟动，传统上多主竞争、同辈与花费之象",en:"peer star moving — rivalry, peers and spending"},
+  父母:{zh:"父母动，传统上多主文书、努力与庇护之象",en:"parent star moving — documents, effort and support"},
+  妻财:{zh:"妻财动，传统上多主资源、财物之象",en:"wealth star moving — resources and finances"},
+  官鬼:{zh:"官鬼动，传统上多主压力、事务与约束之象",en:"officer star moving — pressure, affairs and constraint"},
+  子孙:{zh:"子孙动，传统上多主消解、结果与舒缓之象",en:"child star moving — resolution, outcome and relief"}};
+
+/* 六亲英文名（精简段用） */
+const LQ_EN={兄弟:"Peer",父母:"Parent",妻财:"Wealth",官鬼:"Officer",子孙:"Child"};
+
+/* 64卦英文名（精简段变卦用） */
+const GUA_EN={"乾为天":"Creative Heaven","坤为地":"Receptive Earth","水雷屯":"Difficulty at the Beginning","山水蒙":"Youthful Folly","水天需":"Waiting","天水讼":"Conflict","地水师":"The Army","水地比":"Holding Together","风天小畜":"Small Accumulation","天泽履":"Treading","地天泰":"Peace","天地否":"Standstill","天雷无妄":"Work on What Has Been Done","山地剥":"Splitting Apart","地雷复":"Return","天火同人":"Fellowship","火雷噬嗑":"Biting Through","山火贲":"Grace","地山谦":"Modesty","雷地豫":"Enthusiasm","泽雷随":"Following","山风蛊":"Work on the Decayed","地泽临":"Approach","风地观":"Contemplation","山天大畜":"Great Possession","山雷颐":"Nourishment","泽风大过":"Great Exceeding","坎为水":"Abysmal Water","离为火":"The Clinging Fire","泽山咸":"Influence","雷风恒":"Duration","天山遁":"Retreat","雷天大壮":"Power of the Great","火地晋":"Progress","地火明夷":"Darkening of the Light","风火家人":"Family","火泽睽":"Opposition","水山蹇":"Obstruction","雷水解":"Deliverance","山泽损":"Decrease","风雷益":"Increase","泽天夬":"Breakthrough","天风姤":"Coming to Meet","泽地萃":"Gathering","地风升":"Pushing Upward","泽水困":"Exhaustion","水风井":"The Well","泽火革":"Revolution","火风鼎":"The Cauldron","震为雷":"Arousing Thunder","艮为山":"Keeping Still Mountain","风山渐":"Gradual Progress","雷泽归妹":"The Marrying Maiden","雷火丰":"Abundance","火山旅":"The Wanderer","巽为风":"The Gentle Wind","兑为泽":"The Joyous Lake","风水涣":"Dispersion","水泽节":"Limitation","雷山小过":"Small Exceeding","水火既济":"After Completion","火水未济":"Before Completion","火天大有":"Great Possession","风泽中孚":"Inner Truth"};
+
+/* 十二长生：日主在各支的 stage */
+const CHANGSHENG=["长生","沐浴","冠带","临官","帝旺","衰","病","死","墓","绝","胎","养"];
+const CS_START={甲:"亥",乙:"午",丙:"寅",戊:"寅",丁:"酉",己:"酉",庚:"巳",辛:"子",壬:"申",癸:"卯"};
+function changsheng(g,z){ const s=CS_START[g]; return CHANGSHENG[(DZ.indexOf(z)-DZ.indexOf(s)+12)%12]; }
+
+/* 旬空：日柱所在旬 → 空亡两支 */
+const XUNKONG={"甲子":"戌亥","甲戌":"申酉","甲申":"午未","甲午":"辰巳","甲辰":"寅卯","甲寅":"子丑"};
+
+/* 神煞查表 */
+const TIANYI={甲:["丑","未"],戊:["丑","未"],庚:["丑","未"],乙:["子","申"],己:["子","申"],丙:["亥","酉"],丁:["亥","酉"],壬:["卯","巳"],癸:["卯","巳"],辛:["寅","午"]};
+const WENCHANG={甲:"巳",乙:"午",丙:"申",戊:"申",丁:"酉",己:"酉",庚:"亥",辛:"子",壬:"寅",癸:"卯"};
+const SANHE={申:{y:"寅",t:"酉",j:"子",h:"辰"},子:{y:"寅",t:"酉",j:"子",h:"辰"},辰:{y:"寅",t:"酉",j:"子",h:"辰"},
+          寅:{y:"申",t:"卯",j:"午",h:"戌"},午:{y:"申",t:"卯",j:"午",h:"戌"},戌:{y:"申",t:"卯",j:"午",h:"戌"},
+          巳:{y:"亥",t:"午",j:"酉",h:"丑"},酉:{y:"亥",t:"午",j:"酉",h:"丑"},丑:{y:"亥",t:"午",j:"酉",h:"丑"},
+          亥:{y:"巳",t:"子",j:"卯",h:"未"},卯:{y:"巳",t:"子",j:"卯",h:"未"},未:{y:"巳",t:"子",j:"卯",h:"未"}};
+const SHENGLING={
+  天乙贵人:{zh:"传统上视为贵人扶持之象",en:"traditionally seen as patron support"},
+  文昌:{zh:"传统上主才思与文书之象",en:"traditionally marks literary talent"},
+  驿马:{zh:"传统上主动迁与变动之象",en:"traditionally marks movement and change"},
+  桃花:{zh:"传统上主人际与缘份之象",en:"traditionally marks social bonds and affinity"},
+  将星:{zh:"传统上主领导与担当之象",en:"traditionally marks leadership"},
+  华盖:{zh:"传统上主孤高与专精之象",en:"traditionally marks focused solitude"},
+  羊刃:{zh:"传统上主刚烈与魄力之象",en:"traditionally marks intensity and resolve"}};
+
+function shishen(dayG,targetG){
+  const dw=WXG[dayG], tw=WXG[targetG], same=(YINYANG[dayG]===YINYANG[targetG]);
+  if(dw===tw) return same?"比肩":"劫财";
+  if(SHENG[dw]===tw) return same?"食神":"伤官";
+  if(SHENG[tw]===dw) return same?"偏印":"正印";
+  if(KE[dw]===tw) return same?"偏财":"正财";
+  if(KE[tw]===dw) return same?"七杀":"正官";
+  return "?";
+}
+const PLABEL={zh:["年柱","月柱","日柱","时柱"],en:["Year","Month","Day","Hour"]};
+
+let lastBazi=null;
+function runBazi(){
+  const y=+$("bY").value, m=+ $("bM").value, d=+ $("bD").value, h=+ $("bH").value;
+  if(!y||!m||!d||isNaN(h)){ $("baziOut").innerHTML=`<div class="quote">${t("empty")}</div>`; return; }
+  const Solar=window.Solar, Lunar=window.Lunar;
+  if(!Solar||!Lunar){ $("baziOut").innerHTML=`<div class="quote">${t("libFail")}</div>`; return; }
+  const calMode=$("bCal").value;
+  let lunar;
+  if(calMode==="lunar"){ lunar=Lunar.fromYmdHms(y,m,d,h,0,0); }
+  else { lunar=Solar.fromYmdHms(y,m,d,h,0,0).getLunar(); }
+  const yg=lunar.getYearInGanZhi()[0], yz=lunar.getYearInGanZhi()[1];
+  const mg=lunar.getMonthInGanZhi()[0], mz=lunar.getMonthInGanZhi()[1];
+  const dg=lunar.getDayInGanZhi()[0], dz=lunar.getDayInGanZhi()[1];
+  const tg=lunar.getTimeInGanZhi()[0], tz=lunar.getTimeInGanZhi()[1];
+  const pillars=[["年柱",yg,yz],["月柱",mg,mz],["日柱",dg,dz],["时柱",tg,tz]];
+  const wx={金:0,木:0,水:0,火:0,土:0};
+  pillars.forEach(([,g,z])=>{ wx[WXG[g]]++; wx[WXD[z]]++; CANG[z].forEach(c=>wx[WXG[c]]++); });
+  const max=Object.keys(wx).reduce((a,b)=>wx[a]>=wx[b]?a:b);
+  const min=Object.keys(wx).reduce((a,b)=>wx[a]<=wx[b]?a:b);
+  const missing=Object.keys(wx).filter(k=>wx[k]===0);
+  lastBazi={wx,max,min,missing,dayG:dg,pillars};
+  yz0=yz; ny0=lunar.getYearNaYin(); ny1=lunar.getDayNaYin();
+  const maxWx=Object.keys(wx).filter(k=>wx[k]===wx[max]);
+  const minWx=Object.keys(wx).filter(k=>wx[k]===wx[min]);
+  const L=LANG;
+  let html=`<div class="four">`;
+  pillars.forEach(([lb,g,z])=>html+=`<div class="pillar"><div class="gz">${g}${z}</div><div class="lb">${PLABEL[L][["年柱","月柱","日柱","时柱"].indexOf(lb)]}</div></div>`);
+  html+=`</div>`;
+  const solar=lunar.getSolar();
+  const dateLine=calMode==="lunar"?t("dateLunar")(y,m,d,h,solar.getYear(),solar.getMonth(),solar.getDay()):t("dateSolar")(y,m,d,h,lunar.getYearInChinese(),lunar.getMonthInChinese(),lunar.getDayInChinese());
+  html+=`<div class="quote">${dateLine}</div>`;
+  html+=`<div class="quote">${t("dayMaster")(dg,WXG[dg])}</div>`;
+  html+=`<div style="margin:12px 0 4px;font-size:13px;color:var(--sub,#8a8072)">${t("wxDist")}</div>`;
+  const maxCt=Math.max(...Object.values(wx));
+  Object.keys(wx).forEach(k=>{
+    html+=`<div class="wxbar"><span class="nm">${k}</span><div class="track"><div class="fill" style="width:${wx[k]/maxCt*100}%"></div></div><span class="ct">${wx[k]}</span></div>`;
+  });
+  const maxDisp = L==="zh" ? maxWx.join("、") : maxWx.map(k=>WXEN[k]).join(", ");
+  const minDisp = L==="zh" ? minWx.join("、") : minWx.map(k=>WXEN[k]).join(", ");
+  html+=`<div class="quote">${t("wxNote")(maxDisp,minDisp,missing.join("、"))}</div>`;
+  html+=`<div style="margin:14px 0 6px;font-size:14px;color:var(--gold,#b08d57)">${t("pillars")}</div>`;
+  pillars.forEach(([lb,g,z])=>{
+    const ss=lb==="日柱"?"日主":shishen(dg,g);
+    const gd=GAN_DESC[g][L], dd=DZ_DESC[z][L];
+    const isMain=lb==="日柱";
+    const mainLabel=L==="zh"?(isMain?"主星":"副星"):(isMain?"Main star":"Auxiliary star");
+    const cang=CANG[z].map(c=>`${c}(${shishen(dg,c)})`).join("、");
+    const cs=changsheng(g,z);
+    const na=lb==="年柱"?ny0:lb==="月柱"?lunar.getMonthNaYin():lb==="日柱"?ny1:lunar.getTimeNaYin();
+    html+=`<div class="tea-box"><b>${PLABEL[L][["年柱","月柱","日柱","时柱"].indexOf(lb)]}：${g}${z}</b> · <span class="tag">${mainLabel}</span> · <span class="tag">${L==="zh"?"星运":"Star stage"}: ${cs}</span> · <span class="tag">${L==="zh"?"纳音":"Nayin"} ${na}</span><br>${gd}，${dd}。<br>${L==="zh"?"藏干":"Hidden stems"}：${cang}<br>${L==="zh"?"十神":"Ten God"}：<span class="tag">${ss}</span> ${(SHISHEN_DESC[ss.split("/")[0]]||{})[L]||""}</div>`;
+  });
+  html+=`<div class="quote">${t("ssNote")}</div>`;
+
+  /* 生肖与纳音 */
+  const sx=lunar.getYearShengXiao();
+  const nyM=lunar.getMonthNaYin(), nyT=lunar.getTimeNaYin();
+  const L2=LANG;
+  html+=`<div class="tea-box"><b>${L2==="zh"?"生肖":"Zodiac"}：${sx}</b> · ${L2==="zh"?"年柱":"year branch"} ${yz}　<b>${L2==="zh"?"纳音":"Nayin"}：${L2==="zh"?"年柱 ":"year pillar "}${ny0} · ${L2==="zh"?"月柱 ":"month pillar "}${nyM} · ${L2==="zh"?"日柱 ":"day pillar "}${ny1} · ${L2==="zh"?"时柱 ":"hour pillar "}${nyT}</b><br>${L2==="zh"?"传统上":"Traditionally"} ${SX_DESC[sx][L2]}。${L2==="zh"?"纳音为传统干支纪年附带的五行意象，传统上用于趣味参考。":"Nayin is a five-element image attached to the ganzhi year count, used for fun reference."}</div>`;
+
+  /* 旺衰与喜用 */
+  const dw=WXG[dg], mzDZ=WXD[mz], deDi=pillars.reduce((n,[,,z])=>n+CANG[z].filter(c=>WXG[c]===dw).length,0);
+  const deShi=pillars.filter(([,g])=>WXG[g]===dw).length-1;
+  const score=wx[dw];
+  const level=score>=5?(L2==="zh"?"偏旺":"strong"):(L2==="zh"?"偏弱":"weak");
+  const xi=(score>=5)
+    ? ["水","木","火","土","金"].filter(w=>w!==dw&&(SHENG[dw]===w||KE[dw]===w))
+    : ["水","木","火","土","金"].filter(w=>w===dw||SHENG[w]===dw);
+  const deLing=(mzDZ===dw||SHENG[mzDZ]===dw)?(L2==="zh"?"得令":"in season"):(L2==="zh"?"失令":"out of season");
+  html+=`<div class="tea-box"><b>${L2==="zh"?"日主旺衰":"Day Master strength"}：${level}</b>（${L2==="zh"?"传统模型":"traditional model"}）<br>${deLing}：${L2==="zh"?"月支":"month branch"} ${mz}（${mzDZ}）；${L2==="zh"?"得地：四支藏干见":"hidden stems: "}${dw} ${deDi} ${L2==="zh"?"处；得势：天干见":"times; stems: "}${dw} ${deShi} ${L2==="zh"?"处":"times"}<br>${L2==="zh"?"传统上认为五行平衡的方向为":"Traditionally, balance is sought in: "}「${xi.join("、")}」——${L2==="zh"?"此为传统理论描述，不构成改运或择吉建议。":"a theoretical note, not luck or timing advice."}</div>`;
+
+  /* 地支关系表（六合/三合/三会/六冲/相刑/相害） */
+  const DZ_LH={子:"丑",丑:"子",寅:"亥",亥:"寅",卯:"戌",戌:"卯",辰:"酉",酉:"辰",巳:"申",申:"巳",午:"未",未:"午"};
+  const DZ_SXJ={子:"午",丑:"未",寅:"申",卯:"酉",辰:"戌",巳:"亥",午:"子",未:"丑",申:"寅",酉:"卯",戌:"辰",亥:"巳"};
+  const SANHE3={申:["子","辰"],子:["申","辰"],辰:["申","子"],亥:["卯","未"],卯:["亥","未"],未:["亥","卯"],寅:["午","戌"],午:["寅","戌"],戌:["寅","午"],巳:["酉","丑"],酉:["巳","丑"],丑:["巳","酉"]};
+  function dzRel(yz,chartZhi){
+    const r=[];
+    if(DZ_LH[yz]&&chartZhi.includes(DZ_LH[yz])) r.push("合");
+    if(DZ_SXJ[yz]&&chartZhi.includes(DZ_SXJ[yz])) r.push("冲");
+    const san=SANHE3[yz];
+    if(san&&chartZhi.some(z=>san.includes(z))) r.push("三合");
+    return r.length?r.join("、"):"";
+  }
+  /* 大运（表格，与流年同结构） */
+  try{
+    const ec=lunar.getEightChar();
+    const yun=ec.getYun($("bGender").value);
+    const dyList=yun.getDaYun().filter(d=>d.getGanZhi());
+    let dyRows="";
+    dyList.forEach(d=>{
+      const gz=d.getGanZhi();
+      const ss=shishen(dg,gz[0]);
+      const hidden=CANG[gz[1]].map(c=>shishen(dg,c));
+      const hss=[...new Set(hidden)].join("、");
+      const rel=dzRel(gz[1],pillars.map(p=>p[2]));
+      const age=d.getStartAge();
+      dyRows+=`<tr><td style="color:var(--gold);font-weight:600">${gz}</td><td>${ss}</td><td>${hss||"—"}</td><td style="text-align:left;font-size:12px">${rel||"—"}</td><td>${age}${L==="zh"?"岁起":"yrs"}</td><td style="text-align:left">${t("dayunNote2")}</td></tr>`;
+    });
+    html+=`<div class="tea-box"><b>${t("dayun")}</b> ${t("dayunNote")}<br><table class="yao" style="margin-top:8px"><thead><tr>${t("dayunHead")}</tr></thead><tbody>${dyRows}</tbody></table></div>`;
+  }catch(e){ html+=`<div class="tea-box"><b>${t("dayun")}</b></div>`; }
+
+  /* 流年 */
+  const today=new Date();
+  const dateStr=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  html+=`<div class="tea-box">${t("liunian")(lunar.getYearInGanZhi())}<br>${L2==="zh"?"排盘日期：":"Chart date: "}${dateStr}</div>`;
+  /* 流年事业参考（六年结构描述） */
+  const YEAR_DESC={正官:{zh:"传统上多主规矩、名望与职责之年",en:"traditionally a year of order and standing"},七杀:{zh:"传统上多主压力、变动与担当之年",en:"traditionally a year of pressure and change"},正财:{zh:"传统上多主资源积累之年",en:"traditionally a year of accumulating resources"},偏财:{zh:"传统上多主机遇流动之年",en:"traditionally a year of flowing opportunities"},正印:{zh:"传统上多主学习、文书与贵人之年",en:"traditionally a year of learning and patrons"},偏印:{zh:"传统上多主独特思维之年",en:"traditionally a year of distinctive thought"},比肩:{zh:"传统上多主自主、合作之年",en:"traditionally a year of independence and cooperation"},劫财:{zh:"传统上多主竞争、花费之年",en:"traditionally a year of rivalry and spending"},食神:{zh:"传统上多主才思表达之年",en:"traditionally a year of expression"},伤官:{zh:"传统上多主才情外露、打破常规之年",en:"traditionally a year of unconventional talent"}};
+  /* 大运匹配（流年落在哪步大运） */
+  let dayunList=[];
+  try{
+    const ec=lunar.getEightChar();
+    const yun2=ec.getYun($("bGender").value);
+    dayunList=yun2.getDaYun().filter(d=>d.getGanZhi());
+  }catch(e){}
+  function belongDayun(y){
+    const d=dayunList.find(x=>y>=x.getStartYear()&&y<(x.getStartYear()+10));
+    return d?d.getGanZhi():"—";
+  }
+  const chartZhiArr=pillars.map(p=>p[2]);
+  let refRows="";
+  for(let y=2026;y<=2031;y++){
+    const yl=Solar.fromYmdHms(y,6,15,h,0,0).getLunar();
+    const ygz=yl.getYearInGanZhi();
+    const yss=shishen(dg,ygz[0]);
+    const hidden=CANG[ygz[1]].map(c=>shishen(dg,c));
+    const hss=[...new Set(hidden)].join("、");
+    const rel=dzRel(ygz[1],chartZhiArr);
+    const dy=belongDayun(y);
+    const desc=YEAR_DESC[yss]?YEAR_DESC[yss][L]:"";
+    refRows+=`<tr><td style="color:var(--gold);font-weight:600">${y}</td><td>${ygz}</td><td>${yss}</td><td>${hss||"—"}</td><td style="text-align:left;font-size:12px">${rel||"—"}</td><td>${dy||"—"}</td><td style="text-align:left">${desc}</td></tr>`;
+  }
+  html+=`<div class="tea-box"><b>${t("careerRefTitle")}</b><br>${t("careerRefIntro")}<br><table class="yao" style="margin-top:8px"><thead><tr>${t("refTableHead")}</tr></thead><tbody>${refRows}</tbody></table></div>`;
+  html+=`<div class="quote">${t("careerRefNote")}</div>`;
+
+  /* 自坐与空亡 */
+  const dayCs=changsheng(dg,dz);
+  const xun=lunar.getDayXun(), xk=XUNKONG[xun]||"";
+  const xkArr=xk?xk.split(""):[];
+  const voidPillars=pillars.filter(([, ,z])=>xkArr.includes(z)).map(p=>PLABEL[L][["年柱","月柱","日柱","时柱"].indexOf(p[0])]);
+  html+=`<div class="tea-box"><b>${t("zizuoTitle")}：${dayCs}</b>（${L==="zh"?"日主坐于自身十二长生之位":"the Day Master's own stage in its day branch"}）<br>${t("kongwang")}${voidPillars.length?(L==="zh"?`空亡落在${voidPillars.join("、")}之支；`:"void branches fall in "+voidPillars.join(", ")+"; "):(L==="zh"?"本局四支无落空亡者；":"none of the four branches is void; ")}${L==="zh"?"传统上空亡多作参考，不作凶断。":"traditionally a reference note, not an ill omen."}</div>`;
+
+  /* 神煞 */
+  const shensha=[];
+  (TIANYI[dg]||[]).forEach(b=>{ if(pillars.some(p=>p[2]===b)) shensha.push("天乙贵人"); });
+  const wb=WENCHANG[dg]; if(pillars.some(p=>p[2]===wb)) shensha.push("文昌");
+  const sh=SANHE[yz];
+  const KEYMAP={驿马:"y",桃花:"t",将星:"j",华盖:"h"};
+  if(sh){ ["驿马","桃花","将星","华盖"].forEach(k=>{ if(pillars.some(p=>p[2]===sh[KEYMAP[k]])) shensha.push(k); }); }
+  const yangStems={甲:"卯",丙:"午",戊:"午",庚:"酉",壬:"子"};
+  if(yangStems[dg]&&pillars.some(p=>p[2]===yangStems[dg])) shensha.push("羊刃");
+  if(shensha.length){
+    const ssHtml=shensha.map(s=>`<span class="tag">${s}</span>${SHENGLING[s][L]}`).join("");
+    html+=`<div class="tea-box"><b>${t("shenshaTitle")}</b>（传统文化知识点，仅列名目与倾向，不断吉凶）<br>${ssHtml}</div>`;
+  }
+
+  /* 综合人物分析 */
+  const godCount={比肩:0,劫财:0,食神:0,伤官:0,偏财:0,正财:0,七杀:0,正官:0,偏印:0,正印:0};
+  pillars.forEach(([lb,g,z])=>{ if(lb!=="日柱"){ godCount[shishen(dg,g)]++; CANG[z].forEach(c=>godCount[shishen(dg,c)]++); } });
+  const topGods=Object.entries(godCount).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,2).map(x=>x[0]);
+  const PEER_EN={比肩:"independence and drive",劫财:"sociability and resource flow",食神:"expression and skill",伤官:"talent beyond convention",偏财:"resourcefulness",正财:"steady accumulation",七杀:"resolve under pressure",正官:"duty and order",偏印:"distinctive study",正印:"learning and protection"};
+  const topDesc=topGods.map(gn=>L==="zh"?`${gn}（${godCount[gn]}处）——${SHISHEN_DESC[gn][L]}`:`${gn} (${godCount[gn]}) — ${SHISHEN_DESC[gn][L]}`).join(L==="zh"?"；":"; ");
+  html+=`<div class="tea-box"><b>${t("analysisTitle")}</b>（依据十神分布生成，仅作传统倾向描述）<br>${t("analysisIntro")}<br>${topDesc}<br>${t("analysisNote")}</div>`;
+
+  /* 财运结构分析（逐柱拆解） */
+  let zc=0, pc=0; const zcC=[], pcC=[];
+  pillars.forEach(([lb,g,z])=>{ if(lb!=="日柱"){ const ss=shishen(dg,g); if(ss==="正财"){zc++; zcC.push(lb);} if(ss==="偏财"){pc++; pcC.push(lb);} } CANG[z].forEach(c=>{ const ss=shishen(dg,c); if(ss==="正财"){zc++; zcC.push(lb+"藏");} if(ss==="偏财"){pc++; pcC.push(lb+"藏");} }); });
+  const hasKu=["辰","戌","丑","未"].some(z=>pillars.some(p=>p[2]===z));
+  const caiLine=(zc+pc)===0
+    ? (L==="zh"?"命局不见财星，传统上多主清静淡泊之象":"no wealth star — traditionally a life of quiet simplicity")
+    : (L==="zh"?`正财${zc}处（${zcC.join("、")}）${pc>0?"、偏财"+pc+"处（"+pcC.join("、")+"）":""}${hasKu?"，地支见辰戌丑未，传统上称有「库」":""}——财星有根，传统上视为理财与资源之象`
+      : `direct wealth ${zc}× (${zcC.join(", ")})${pc>0?", indirect wealth "+pc+"× ("+pcC.join(", ")+")":""}${hasKu?", branches holding chen/xu/chou/wei — a 'store'":""} — rooted wealth, traditionally seen as resource management`);
+  html+=`<div class="tea-box"><b>${t("wealthTitle")}</b><br>${t("wealthIntro")}<br>${caiLine}</div>`;
+
+  /* 桃花星（落柱标注） */
+  const TAOHUA={寅:"卯",午:"卯",戌:"卯",巳:"午",酉:"午",丑:"午",申:"酉",子:"酉",辰:"酉",亥:"子",卯:"子",未:"子"};
+  const tyPillars=[]; const tySet=new Set();
+  pillars.forEach(([lb,z])=>{ const ty=TAOHUA[z]; if(ty&&!tySet.has(ty)){ tySet.add(ty); tyPillars.push(lb); } });
+  const tyLine=tyPillars.length
+    ? (L==="zh"?`${tyPillars.map(p=>p.replace("柱","")).join("、")}见桃花（${[...tySet].join("、")}），桃花${tyPillars.length>=2?"叠见":"入命"}，传统上主人缘与情感之象`:`peach blossom (${[...tySet].join(", ")}) seen in ${tyPillars.join(", ")} — traditionally a mark of affinity`)
+    : (L==="zh"?"命局不见桃花星，传统上主人际平常":"no peach blossom star — ordinary social bonds");
+  html+=`<div class="tea-box"><b>${t("peachTitle")}</b><br>${t("peachNote")}<br>${tyLine}</div>`;
+
+  /* 事业分析（官星＋印星结构） */
+  let zg=0, sg=0, zy=0, py=0; const zgC=[], zyC=[];
+  pillars.forEach(([lb,g,z])=>{ if(lb!=="日柱"){ const ss=shishen(dg,g); if(ss==="正官"){zg++;zgC.push(lb);} if(ss==="七杀"){sg++;} if(ss==="正印"){zy++;zyC.push(lb);} if(ss==="偏印"){py++;} } CANG[z].forEach(c=>{ const ss=shishen(dg,c); if(ss==="正官"){zg++;zgC.push(lb+"藏");} if(ss==="七杀"){sg++;} if(ss==="正印"){zy++;zyC.push(lb+"藏");} if(ss==="偏印"){py++;} }); });
+  const guanLine=(zg+sg)===0
+    ? (L==="zh"?"命局不见官星，传统上多主自主开创、少受制衡之象":"no officer star — traditionally independent pioneering")
+    : (L==="zh"?`正官${zg}处（${zgC.join("、")}）${sg>0?"、七杀"+sg+"处":""}——官星${zg>0?"有根":"偏重"}，传统上${zg>0?"视为规矩秩序与名望之象":"视为魄力担当、压力与约束并存之象"}${zy+py>0?"，印星"+(zy+py)+"处生身，传统上视为学习文书与贵人之力":""}`
+      : `direct officer ${zg}× (${zgC.join(", ")})${sg>0?", seal star "+sg+"×":""} — ${zg>0?"rooted order and standing":"drive under pressure"}${zy+py>0?", seal stars "+(zy+py)+"× nourishing the self — learning and patrons":""}`);
+  html+=`<div class="tea-box"><b>${t("careerTitle")}</b><br>${t("careerIntro")}<br>${guanLine}</div>`;
+
+  /* 子女星与子女宫 */
+  const isMale=$("bGender").value==="男";
+  const childStars=isMale?["七杀","正官"]:["食神","伤官"];
+  let childHit=[];
+  pillars.forEach(([lb,g,z])=>{ if(lb!=="日柱"){ const ss=shishen(dg,g); if(childStars.includes(ss))childHit.push(ss); } CANG[z].forEach(c=>{ const ss=shishen(dg,c); if(childStars.includes(ss))childHit.push(ss); }); });
+  const childLine=(L==="zh"?`${isMale?"官杀":"食伤"}为子女星，命局${childHit.length>0?"见于"+[...new Set(childHit)].join("、"):"不见"}；时柱${pillars[3][0]}${pillars[3][1]}为子女宫`
+    :`${isMale?"officer":"output"} stars as children's stars — ${childHit.length>0?"seen as "+[...new Set(childHit)].join(", "):"absent"}; hour pillar ${pillars[3][0]}${pillars[3][1]} is the children's palace`);
+  html+=`<div class="tea-box"><b>${t("childTitle")}</b><br>${t("childIntro")}<br>${childLine}</div>`;
+  html+=`<div class="quote">${t("deepNote")}${t("careerNote")}</div>`;
+
+  html+=`<button class="ghost" onclick="show('panelTea');runTeaFromBazi()">${t("teaTo")}</button>`;
+  html+=`<button class="ghost" onclick="exportReport()" style="margin-left:8px">${t("exportBtn")}</button>`;
+  $("baziOut").innerHTML=html;
+}
+
+/* ============ 模块五：今日黄历 ============ */
+function renderHuangli(){
+  const l=Solar.fromDate(new Date()).getLunar();
+  const yi=JSON.stringify(l.getDayYi()).slice(1,-1).split(",").map(s=>s.replace(/"/g,"")).filter(s=>s&&s!=="馀事勿取");
+  const ji=JSON.stringify(l.getDayJi()).slice(1,-1).split(",").map(s=>s.replace(/"/g,"")).filter(s=>s);
+  const L=LANG;
+  $("huangliOut").innerHTML=
+    `<div class="quote">${t("huangliIntro")}</div>`
+    +`<div class="tea-box"><b>${L==="zh"?"今日干支":"Today's ganzhi"}：${l.getDayInGanZhi()}</b> · ${t("jianchengLabel")}${l.getZhiXing()}</div>`
+    +`<div class="tea-box"><b>${t("yiLabel")}</b>：${yi.join("、")||(L==="zh"?"无明显宜项":"none")}</div>`
+    +`<div class="tea-box"><b>${t("jiLabel")}</b>：${ji.join("、")||(L==="zh"?"无明显忌项":"none")}</div>`
+    +`<div class="quote">${t("pengzuLabel")}${l.getPengZuGan()}，${l.getPengZuZhi()}</div>`
+    +`<div class="disclaimer">${t("cultureDisclaimer")}</div>`;
+}
+
+/* ============ 模块六：节气时令 ============ */
+const JQ_ZH={LICHUN:"立春",LI_CHUN:"立春",YUSHUI:"雨水",YU_SHUI:"雨水",JINGZHE:"惊蛰",JING_ZHE:"惊蛰",CHUNFEN:"春分",CHUN_FEN:"春分",QINGMING:"清明",QING_MING:"清明",GUYU:"谷雨",GU_YU:"谷雨",LIXIA:"立夏",LI_XIA:"立夏",XIAOMAN:"小满",XIAO_MAN:"小满",MANGZHONG:"芒种",MANG_ZHONG:"芒种",XIAZHI:"夏至",XIA_ZHI:"夏至",XIAOSHU:"小暑",XIAO_SHU:"小暑",DASHU:"大暑",DA_SHU:"大暑",LIQIU:"立秋",LI_QIU:"立秋",CHUSHU:"处暑",CHU_SHU:"处暑",BAILU:"白露",BAI_LU:"白露",QIUFEN:"秋分",QIU_FEN:"秋分",HANLU:"寒露",HAN_LU:"寒露",SHUANGJIANG:"霜降",SHUANG_JIANG:"霜降",LIDONG:"立冬",LI_DONG:"立冬",XIAOXUE:"小雪",XIAO_XUE:"小雪",DAXUE:"大雪",DA_XUE:"大雪",DONGZHI:"冬至",DONG_ZHI:"冬至",XIAOHAN:"小寒",XIAO_HAN:"小寒",DAHAN:"大寒",DA_HAN:"大寒",立春:"立春",雨水:"雨水",惊蛰:"惊蛰",春分:"春分",清明:"清明",谷雨:"谷雨",立夏:"立夏",小满:"小满",芒种:"芒种",夏至:"夏至",小暑:"小暑",大暑:"大暑",立秋:"立秋",处暑:"处暑",白露:"白露",秋分:"秋分",寒露:"寒露",霜降:"霜降",立冬:"立冬",小雪:"小雪",大雪:"大雪",冬至:"冬至",小寒:"小寒",大寒:"大寒"};
+function jqSeason(jq){
+  const spring=["LICHUN","LI_CHUN","YUSHUI","YU_SHUI","JINGZHE","JING_ZHE","CHUNFEN","CHUN_FEN","QINGMING","QING_MING","GUYU","GU_YU","立春","雨水","惊蛰","春分","清明","谷雨"];
+  const summer=["LIXIA","LI_XIA","XIAOMAN","XIAO_MAN","MANGZHONG","MANG_ZHONG","XIAZHI","XIA_ZHI","XIAOSHU","XIAO_SHU","DASHU","DA_SHU","立夏","小满","芒种","夏至","小暑","大暑"];
+  const autumn=["LIQIU","LI_QIU","CHUSHU","CHU_SHU","BAILU","BAI_LU","QIUFEN","QIU_FEN","HANLU","HAN_LU","SHUANGJIANG","SHUANG_JIANG","立秋","处暑","白露","秋分","寒露","霜降"];
+  if(spring.includes(jq)) return "spring";
+  if(summer.includes(jq)) return "summer";
+  if(autumn.includes(jq)) return "autumn";
+  return "winter";
+}
+function renderJieqi(){
+  const l=Solar.fromDate(new Date()).getLunar();
+  const table=l.getJieQiTable();
+  const L=LANG;
+  const JQ_EN={LICHUN:"Start of Spring",YUSHUI:"Rain Water",JINGZHE:"Awakening of Insects",CHUNFEN:"Spring Equinox",QINGMING:"Pure Brightness",GUYU:"Grain Rain",LIXIA:"Start of Summer",XIAOMAN:"Grain Buds",MANGZHONG:"Grain in Ear",XIAZHI:"Summer Solstice",XIAOSHU:"Slight Heat",DASHU:"Great Heat",LIQIU:"Start of Autumn",CHUSHU:"End of Heat",BAILU:"White Dew",QIUFEN:"Autumn Equinox",HANLU:"Cold Dew",SHUANGJIANG:"Frost's Descent",LIDONG:"Start of Winter",XIAOXUE:"Slight Snow",DAXUE:"Great Snow",DONGZHI:"Winter Solstice",XIAOHAN:"Slight Cold",DAHAN:"Great Cold","立春":"Start of Spring","雨水":"Rain Water","惊蛰":"Awakening of Insects","春分":"Spring Equinox","清明":"Pure Brightness","谷雨":"Grain Rain","立夏":"Start of Summer","小满":"Grain Buds","芒种":"Grain in Ear","夏至":"Summer Solstice","小暑":"Slight Heat","大暑":"Great Heat","立秋":"Start of Autumn","处暑":"End of Heat","白露":"White Dew","秋分":"Autumn Equinox","寒露":"Cold Dew","霜降":"Frost's Descent","立冬":"Start of Winter","小雪":"Slight Snow","大雪":"Great Snow","冬至":"Winter Solstice","小寒":"Slight Cold","大寒":"Great Cold"};
+  const SEASON_TIP={spring:{zh:"传统上春养肝，疏泄为主，宜舒展情志",en:"traditionally spring nourishes the liver — keep flow and ease"},summer:{zh:"传统上夏养心，护阳避暑，宜清淡作息",en:"traditionally summer nourishes the heart — shield yang, avoid heat"},autumn:{zh:"传统上秋养肺，润肺防燥，宜收敛情志",en:"traditionally autumn nourishes the lung — moisten against dryness"},winter:{zh:"传统上冬养肾，藏精御寒，宜温补作息",en:"traditionally winter nourishes the kidney — store and keep warm"}};
+  const SEASON_TEA={spring:{zh:"玫瑰佛手茶（疏泄类）",en:"Rose & Citron Tea (flow)"},summer:{zh:"菊花麦冬茶（清心类）",en:"Chrysanthemum Tea (heart)"},autumn:{zh:"百合玉竹茶（润肺类）",en:"Lily Bulb Tea (lung)"},winter:{zh:"桑葚枸杞茶（温养类）",en:"Mulberry & Goji Tea (warm)"}};
+  // 当前/下一节气
+  const today=Solar.fromDate(new Date());
+  let curJq=null,nextJq=null;
+  const entries=Object.entries(table).filter(([k,v])=>JQ_ZH[k]).sort((a,b)=>String(a[1]).substring(0,10).localeCompare(String(b[1]).substring(0,10)));
+  for(const [k,v] of entries){ const d=Solar.fromYmd(+String(v).substring(0,4),+String(v).substring(5,7),+String(v).substring(8,10));
+    if(!d||isNaN(d.getYear())) continue;
+    if(!curJq&&!d.isAfter(today)) curJq={k,v};
+    if(curJq&&!nextJq&&d.isAfter(today)){ nextJq={k,v}; break; } }
+  if(!curJq&&entries.length) curJq=entries[0];
+  if(curJq&&!nextJq){ const i=entries.findIndex(e=>e[0]===curJq.k); nextJq=entries[(i+1)%entries.length]; }
+  const cur=curJq?{name:L==="zh"?JQ_ZH[curJq.k]:JQ_EN[curJq.k],date:String(curJq.v).substring(5)}:"";
+  const nxt=nextJq?{name:L==="zh"?JQ_ZH[nextJq.k]:JQ_EN[nextJq.k],date:String(nextJq.v).substring(5)}:"";
+  const season=cur?(jqSeason(curJq.k)||"winter"):"winter";
+  // 24 节气表
+  let jqHtml="";
+  entries.forEach(([k,v])=>{
+    const d=Solar.fromYmd(+String(v).substring(0,4),+String(v).substring(5,7),+String(v).substring(8,10));
+    if(isNaN(d.getYear())) return;
+    const mark=(curJq&&k===curJq.k)?"style=\"color:var(--gold);font-weight:600\"":"";
+    jqHtml+=`<span class="tag" ${mark}>${L==="zh"?JQ_ZH[k]:JQ_EN[k]} ${String(v).substring(5)}</span>`;
+  });
+  $("jieqiOut").innerHTML=
+    `<div class="quote">${t("jieqiIntro")}</div>`
+    +(cur?`<div class="tea-box"><b>${t("currentJq")}：${cur.name}</b>（${cur.date}）<br>${SEASON_TIP[season][L]}<br>${t("seasonTea")}：<span style="color:var(--gold)">${SEASON_TEA[season][L]}</span></div>`:"")
+    +(nxt?`<div class="quote">${t("nextJq")}：${nxt.name}（${nxt.date}）</div>`:"")
+    +`<div class="tea-box">${jqHtml}</div>`;
+}
+
+/* ============ 模块七：五行生活文化 ============ */
+const WX_CULTURE={
+  金:{zh:{color:"白色、金银",dir:"西方",num:"4、9"},en:{color:"white, gold",dir:"west",num:"4, 9"}},
+  木:{zh:{color:"青色、绿色",dir:"东方",num:"3、8"},en:{color:"green, teal",dir:"east",num:"3, 8"}},
+  水:{zh:{color:"黑色、蓝色",dir:"北方",num:"1、6"},en:{color:"black, blue",dir:"north",num:"1, 6"}},
+  火:{zh:{color:"红色、紫色",dir:"南方",num:"2、7"},en:{color:"red, purple",dir:"south",num:"2, 7"}},
+  土:{zh:{color:"黄色、褐色",dir:"中央、四维",num:"5、0"},en:{color:"yellow, brown",dir:"center",num:"5, 0"}}};
+function renderWuxing(){
+  const L=LANG;
+  let xi=[];
+  if(lastBazi&&lastBazi.wx){ const dw=WXG[lastBazi.dayG]; xi=(lastBazi.wx[dw]>=5)?["水","木","火","土","金"].filter(w=>w!==dw&&(SHENG[dw]===w||KE[dw]===w)):["水","木","火","土","金"].filter(w=>w===dw||SHENG[w]===dw); }
+  if(!xi.length) xi=["金","木","水","火","土"];
+  const items=xi.map(w=>`<span class="tag"><b>${w}</b> ${t("wxColor")}：${WX_CULTURE[w][L].color} · ${t("wxDir")}：${WX_CULTURE[w][L].dir} · ${t("wxNum")}：${WX_CULTURE[w][L].num}</span>`).join("");
+  $("wuxingOut").innerHTML=`<div class="tea-box"><b>${t("wuxingTitle")}</b></div><div class="quote">${t("wuxingIntro")}</div><div class="tea-box">${items}</div><div class="quote">${t("deepNote")}</div>`;
+}
+
+/* ============ 模块八：关于 ============ */
+function renderAbout(){
+  $("aboutOut").innerHTML=`<div class="quote">${t("aboutBody")}</div><div class="disclaimer">${t("cultureDisclaimer")}</div>`;
+}
+
+/* ============ 命书导出 ============ */
+function exportReport(){
+  if(!lastBazi){ alert(t("teaNoBazi")); show("panelBazi"); return; }
+  const L=LANG;
+  const html=`<!DOCTYPE html><html lang="${L==="zh"?"zh-CN":"en"}"><head><meta charset="UTF-8"><title>${L==="zh"?"命书":"Chart Report"}</title><style>body{font-family:"Noto Serif SC",serif;max-width:760px;margin:20px auto;padding:0 16px;line-height:1.8;color:#2b2620}h1{color:#b08d57;letter-spacing:4px}h2{color:#b08d57;border-left:3px solid #b08d57;padding-left:10px;font-size:18px;margin-top:24px}.box{background:#faf5ec;border:1px solid #e5ded2;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:14px}.quote{color:#8a8072;font-size:13px;border-top:1px dashed #e5ded2;padding-top:10px;margin-top:16px}</style></head><body><h1>${L==="zh"?"命书 · 传统文化参考":"Chart Report · Culture Reference"}</h1><div class="box"><b>${lastBazi.date||""}</b> ${lastBazi.dayMaster||""}</div>${document.getElementById("baziOut").innerHTML}<div class="quote">${t("cultureDisclaimer")}</div></body></html>`;
+  const blob=new Blob([html],{type:"text/html"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=L==="zh"?"命书.html":"chart-report.html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+/* ============ 模块二：六爻（逻辑移植自 liuyao.py） ============ */
+const TRI={乾:{bits:7,wx:"金"},兑:{bits:6,wx:"金"},离:{bits:5,wx:"火"},震:{bits:4,wx:"木"},
+           巽:{bits:3,wx:"木"},坎:{bits:2,wx:"水"},艮:{bits:1,wx:"土"},坤:{bits:0,wx:"土"}};
+const TRI_NAME=Object.fromEntries(Object.entries(TRI).map(([k,v])=>[v.bits,k]));
+const GUA_TABLE={
+  乾:{乾:"乾为天",兑:"泽天夬",离:"火天大有",震:"雷天大壮",巽:"风天小畜",坎:"水天需",艮:"山天大畜",坤:"地天泰"},
+  兑:{乾:"天泽履",兑:"兑为泽",离:"火泽睽",震:"雷泽归妹",巽:"风泽中孚",坎:"水泽节",艮:"山泽损",坤:"地泽临"},
+  离:{乾:"天火同人",兑:"泽火革",离:"离为火",震:"雷火丰",巽:"风火家人",坎:"水火既济",艮:"山火贲",坤:"地火明夷"},
+  震:{乾:"天雷无妄",兑:"泽雷随",离:"火雷噬嗑",震:"震为雷",巽:"风雷益",坎:"水雷屯",艮:"山雷颐",坤:"地雷复"},
+  巽:{乾:"天风姤",兑:"泽风大过",离:"火风鼎",震:"雷风恒",巽:"巽为风",坎:"水风井",艮:"山风蛊",坤:"地风升"},
+  坎:{乾:"天水讼",兑:"泽水困",离:"火水未济",震:"雷水解",巽:"风水涣",坎:"坎为水",艮:"山水蒙",坤:"地水师"},
+  艮:{乾:"天山遁",兑:"泽山咸",离:"火山旅",震:"雷山小过",巽:"风山渐",坎:"水山蹇",艮:"艮为山",坤:"地山谦"},
+  坤:{乾:"天地否",兑:"泽地萃",离:"火地晋",震:"雷地豫",巽:"风地观",坎:"水地比",艮:"山地剥",坤:"坤为地"}};
+const GUA_CI={"乾为天":"元亨，利贞","坤为地":"元亨，利牝马之贞","水雷屯":"元亨利贞，勿用有攸往","山水蒙":"亨，匪我求童蒙",
+  "水天需":"有孚，光亨","天水讼":"有孚窒惕，中吉","地水师":"贞，丈人吉","水地比":"吉，原筮元永贞",
+  "风天小畜":"亨，密云不雨","天泽履":"履虎尾，不咥人，亨","地天泰":"小往大来，吉亨","天地否":"否之匪人，不利君子贞",
+  "天雷无妄":"元亨利贞","山地剥":"不利有攸往","地雷复":"亨，出入无疾","天火同人":"于野，亨","火雷噬嗑":"亨，利用狱",
+  "山火贲":"亨，小利有攸往","地山谦":"亨，君子有终","雷地豫":"利建侯行师","泽雷随":"元亨利贞","山风蛊":"元亨，利涉大川",
+  "地泽临":"元亨利贞","风地观":"盥而不荐，有孚顒若","山天大畜":"利贞，不 家食吉","山雷颐":"贞吉，观颐自求口实",
+  "泽风大过":"栋桡，利有攸往","坎为水":"习坎，有孚维心亨","离为火":"利贞，亨","泽山咸":"亨，利贞，取女吉",
+  "雷风恒":"亨，无咎，利贞","天山遁":"亨，小利贞","雷天大壮":"利贞","火地晋":"康侯用锡马蕃庶",
+  "地火明夷":"利艰贞","风火家人":"利女贞","火泽睽":"小事吉","水山蹇":"利西南，不利东北","雷水解":"利西南",
+  "山泽损":"有孚，元吉","风雷益":"利有攸往，利涉大川","泽天夬":"扬于王庭","天风姤":"女壮，勿用取女",
+  "泽地萃":"亨，王假有庙","地风升":"元亨，用见大人","泽水困":"亨，贞大人吉","水风井":"改邑不改井，无丧无得",
+  "泽火革":"己日乃孚，元亨利贞","火风鼎":"元吉，亨","震为雷":"亨，震来虩虩","艮为山":"艮其背，不获其身",
+  "风山渐":"女归吉，利贞","雷泽归妹":"征凶，无攸利","雷火丰":"亨，王假之","火山旅":"小亨，旅贞吉",
+  "巽为风":"小亨，利有攸往","兑为泽":"亨，利贞","风水涣":"亨，利涉大川","水泽节":"亨，苦节不可贞",
+  "雷山小过":"亨利贞，可小事","水火既济":"亨小，利贞","火水未济":"亨，小狐汔济","火天大有":"元亨","风泽中孚":"豚鱼吉，利涉大川"};
+const NA_JIA={乾:[["甲子","甲寅","甲辰"],["壬午","壬申","壬戌"]],坤:[["乙未","乙巳","乙卯"],["癸丑","癸亥","癸酉"]],
+  震:[["庚子","庚寅","庚辰"],["壬午","壬申","壬戌"]],巽:[["辛丑","辛亥","辛酉"],["辛未","辛巳","辛卯"]],
+  坎:[["戊寅","戊辰","戊午"],["戊申","戊戌","戊子"]],离:[["己卯","己丑","己亥"],["己酉","己未","己巳"]],
+  艮:[["丙辰","丙午","丙申"],["丙戌","丙子","丙寅"]],兑:[["丁巳","丁卯","丁丑"],["丁亥","丁酉","丁未"]]};
+
+function genGong(pureName){
+  const lower=upper=TRI[pureName].bits;
+  const make=(l,u)=>GUA_TABLE[TRI_NAME[l]][TRI_NAME[u]];
+  return [[make(lower,upper),6],[make(lower^0b100,upper),1],[make(lower^0b110,upper),2],
+          [make(lower^0b111,upper),3],[make(lower^0b111,upper^0b100),4],[make(lower^0b111,upper^0b110),5],
+          [make(lower^0b111,upper^0b110^0b100),4],[make(lower,upper^0b110^0b100),3]];
+}
+const GONG_MAP=Object.fromEntries(Object.keys(TRI).flatMap(p=>genGong(p).map(([n,s])=>[n,{gong:p,shi:s}])));
+
+function tossCoins(rnd){ let t=0; for(let i=0;i<3;i++) t+=rnd()<0.5?2:3; return t; }
+function dailyKey(){ const n=new Date(); return `ly_${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`; }
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+
+let rnd = Math.random;
+let lastCast=null;  // {casts:[[3枚]x6], lines, moving}
+let coinStyle=localStorage.getItem("wxa_coinstyle")||"gold";
+const STYLE_CONF={
+  gold:{shellBg:"var(--gold-bg,#faf5ec)",shellStroke:"var(--gold,#b08d57)",coinA:"#c9a86a",coinB:"#b08d57",coinDark:"#8a6d3f",text:"#4a3a10",sub:"#6a5a2a"},
+  bronze:{shellBg:"#efe9dc",shellStroke:"#5a6b52",coinA:"#8a9a6a",coinB:"#6f7d55",coinDark:"#46503a",text:"#2f3a24",sub:"#556047"},
+  ink:{shellBg:"#fbfaf7",shellStroke:"#3d3a34",coinA:"#d8d3c8",coinB:"#b5b0a4",coinDark:"#3d3a34",text:"#2b2620",sub:"#8a8578"},
+};
+function setCoinStyle(s){ coinStyle=s; localStorage.setItem("wxa_coinstyle",s); if(lastCast) renderCoins(lastCast.casts,lastCast.lines); else renderShell(); }
+
+function renderShell(){
+  const c=STYLE_CONF[coinStyle];
+  const dark=c.coinDark;
+  /* 六角甲片图案（真实龟壳的盾片纹理） */
+  let scutes="";
+  const cx=110, cy=88, R=44;
+  for(let ring=0;ring<3;ring++){
+    const rr=R-ring*13;
+    const n=6+ring*6;
+    for(let i=0;i<n;i++){
+      const a=(Math.PI*2/n)*i - Math.PI/2 + (ring%2?Math.PI/n:0);
+      const x=cx+Math.cos(a)*rr*0.92, y=cy+Math.sin(a)*rr*0.62;
+      const s=7-ring*1.2;
+      scutes+=`<polygon points="${x},${y-s} ${x+s*0.87},${y-s*0.5} ${x+s*0.87},${y+s*0.5} ${x},${y+s} ${x-s*0.87},${y+s*0.5} ${x-s*0.87},${y-s*0.5}" fill="none" stroke="${dark}" stroke-width="1" opacity="${0.5-ring*0.1}"/>`;
+    }
+  }
+  $("coins").innerHTML=`<svg viewBox="0 0 220 150" width="190" height="130">
+    <defs>
+      <radialGradient id="shGrad" cx="50%" cy="42%" r="65%">
+        <stop offset="0%" stop-color="${c.shellBg}" stop-opacity="1"/>
+        <stop offset="70%" stop-color="${c.shellBg}" stop-opacity="1"/>
+        <stop offset="100%" stop-color="${dark}" stop-opacity="0.18"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="110" cy="88" rx="84" ry="52" fill="url(#shGrad)" stroke="${dark}" stroke-width="3.5"/>
+    <ellipse cx="110" cy="88" rx="84" ry="52" fill="none" stroke="${dark}" stroke-width="1" opacity="0.35" transform="translate(0,2)"/>
+    ${scutes}
+    <ellipse cx="110" cy="88" rx="14" ry="9" fill="${dark}" opacity="0.16"/>
+    <path d="M110 40 q-30 4 -52 22 M110 40 q30 4 52 22 M58 92 q-14 16 -26 30 M162 92 q14 16 26 30" stroke="${dark}" stroke-width="1.2" fill="none" opacity="0.3"/>
+  </svg>`;
+}
+
+function coinSvg(face,delay){
+  const c=STYLE_CONF[coinStyle];
+  const isZi=face===2;
+  const label=LANG==="zh"?(isZi?"字":"背"):(isZi?"Zi":"Bei");
+  const gid="cg"+Math.round(Math.random()*1e6);
+  return `<svg viewBox="0 0 100 100" width="46" height="46" class="coinpop" style="animation-delay:${delay}ms">
+    <defs>
+      <radialGradient id="${gid}" cx="38%" cy="32%" r="75%">
+        <stop offset="0%" stop-color="${isZi?c.coinA:c.coinB}" stop-opacity="1"/>
+        <stop offset="60%" stop-color="${isZi?c.coinA:c.coinB}" stop-opacity="1"/>
+        <stop offset="100%" stop-color="${c.coinDark}" stop-opacity="0.85"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="45" fill="url(#${gid})" stroke="${c.coinDark}" stroke-width="2.5"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="${c.coinDark}" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="${c.coinDark}" stroke-width="0.6" opacity="0.35"/>
+    <rect x="37" y="37" width="26" height="26" fill="${c.shellBg}" stroke="${c.coinDark}" stroke-width="1.8"/>
+    <rect x="37" y="37" width="26" height="26" fill="none" stroke="${c.coinDark}" stroke-width="0.5" opacity="0.4" transform="translate(1.5,1.5)"/>
+    <text x="50" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="${c.text}" font-family="KaiTi,STKaiti,serif">${label}</text>
+    <text x="50" y="89" text-anchor="middle" font-size="9" fill="${c.sub}">${isZi?"2 字":"3 背"}</text>
+  </svg>`;
+}
+
+function renderCoins(casts,lines){
+  const L=LANG;
+  const YAO_NAME={1:{zh:"初爻",en:"Line 1"},2:{zh:"二爻",en:"Line 2"},3:{zh:"三爻",en:"Line 3"},4:{zh:"四爻",en:"Line 4"},5:{zh:"五爻",en:"Line 5"},6:{zh:"上爻",en:"Line 6"}};
+  let html="";
+  casts.forEach((cast,i)=>{
+    const yn=YAO_NAME[i+1];
+    html+=`<div class="coin-row">
+      <span style="font-size:11px;color:var(--sub,#8a8072);width:30px;text-align:center;font-family:inherit">${yn[L]}</span>`
+      +cast.map((f,j)=>coinSvg(f,j*90)).join("")
+      +`<span style="font-size:11px;color:var(--gold,#b08d57);width:26px;text-align:center;font-weight:600">${lines[i]?(LANG==="zh"?"阳":"Yang"):(LANG==="zh"?"阴":"Yin")}</span></div>`;
+  });
+  $("coins").innerHTML=html;
+}
+
+function toss(){
+  const key=dailyKey();
+  const used=+localStorage.getItem(key)||0;
+  if(used>=1){
+    $("liuyaoOut").innerHTML=`<div class="quote">${t("lyUsed")}</div>`;
+    $("lyLimit").textContent=t("lyLimit");
+    return;
+  }
+  renderShell();
+  const coins=$("coins");
+  coins.classList.remove("toss");
+  void coins.offsetWidth;
+  coins.classList.add("toss");
+  setTimeout(()=>{
+    const question=($("lyQuestion").value||"").trim();
+    rnd = (function(){ let s=(hashStr(question)||1) + Date.now(); return ()=>{ s=(s*9301+49297)%233280; return s/233280; }; })();
+    const lines=[],moving=[],casts=[];
+    for(let i=0;i<6;i++){ const faces=[tossCoins(rnd),tossCoins(rnd),tossCoins(rnd)]; const sum=faces.reduce((a,b)=>a+b,0); lines.push((sum===7||sum===9)?1:0); if(sum===6||sum===9) moving.push(i+1); casts.push(faces); }
+    lastCast={casts,lines,moving};
+    localStorage.setItem(key,used+1);
+    renderCoins(casts,lines);
+    renderLiuyao(lines,moving,question);
+    $("lyLimit").textContent=t("lyLimit");
+  },900);
+}
+
+function renderLiuyao(lines,moving,question){
+  const lb=lines[0]|lines[1]<<1|lines[2]<<2, ub=lines[3]|lines[4]<<1|lines[5]<<2;
+  const lName=TRI_NAME[lb], uName=TRI_NAME[ub];
+  const ben=GUA_TABLE[lName][uName];
+  const {gong,shi}=GONG_MAP[ben];
+  const ying=shi>3?shi-3:shi+3;
+  const na=(NA_JIA[lName][0].concat(NA_JIA[lName][1]));
+  const gongWx=TRI[gong].wx;
+  const lqArr=na.map(n=>{ const w=WXD[n[1]];
+    if(w===gongWx) return "兄弟"; if(SHENG[w]===gongWx) return "父母"; if(SHENG[gongWx]===w) return "子孙";
+    if(KE[gongWx]===w) return "妻财"; return "官鬼"; });
+  const L=LANG;
+  gwx0=gongWx;
+  let html=`<div class="quote"><b style="color:var(--gold,#b08d57);font-size:17px">${ben}</b> · ${t("guaTitle")(ben,gong,shi,ying)}</div>`;
+  html+=`<div class="quote">${t("yijingCI")(GUA_CI[ben]||"")}</div>`;
+  const th=t("yaoTable");
+  html+=`<table class="yao"><tr>${th.map(h=>`<th>${h}</th>`).join("")}</tr>`;
+  for(let i=0;i<6;i++){
+    html+=`<tr${moving.includes(i+1)?' class="moving"':''}><td>${i+1}${moving.includes(i+1)?" ○":""}</td><td>${lines[i]?"阳 Yin line":"阴 Yin line"}</td><td>${na[i]}</td><td>${lqArr[i]}</td><td class="shiying">${(i+1===shi)?"世 Shì":((i+1===ying)?"应 Yì":"")}</td></tr>`;
+  }
+  html+=`</table>`;
+  let changedName="";
+  if(moving.length){
+    const vl=lines.slice(); moving.forEach(m=>vl[m-1]^=1);
+    const vb=vl[0]|vl[1]<<1|vl[2]<<2, vu=vl[3]|vl[4]<<1|vl[5]<<2;
+    changedName=GUA_TABLE[TRI_NAME[vb]][TRI_NAME[vu]];
+    html+=`<div class="quote">${t("movingNote")(moving.join("、"),changedName)}</div>`;
+  }
+  html+=`<div class="quote">${t("lyRead")(moving.length>0)}</div>`;
+
+  /* 方向参考：有事项详细展开；无事项精简一行 */
+  if(question){
+    const dirLines=moving.map(m=>{
+      const lq=lqArr[m-1];
+      return `<span class="tag">${m}爻 ${lq}</span> ${LQ_DIR[lq][L]}`;
+    }).join(L==="zh"?"<br>":"<br>");
+    html+=`<div class="tea-box"><b>${t("analysisTitle2")}</b>（传统卦理，仅作倾向描述）<br>${t("matterNote")}<br>${dirLines||(L==="zh"?"六爻安静，无动爻，传统上主渐进守成":"all lines still — steady progress")}<br>${moving.length?`${L==="zh"?"变卦「"+changedName+"」："+(GUA_CI[changedName]||"")+"——传统上提示事情发展偏向此卦意象，仅供参考。":"Changed hexagram "+changedName+": "+(GUA_CI[changedName]||"")+" — traditionally suggests the matter drifts toward this imagery, for reference only."}`:""}<br>${t("analysisNote2")}</div>`;
+  } else {
+    let brief;
+    if(L==="zh"){
+      brief = moving.length
+        ? "动爻"+moving.join("、")+"（"+moving.map(m=>lqArr[m-1]).join("、")+"），传统上主"
+          +(moving.map(m=>lqArr[m-1]).includes("官鬼")?"变化与压力并存":moving.map(m=>lqArr[m-1]).includes("妻财")?"资源与财物之动":"变化与转机")
+          +(changedName?"，变卦「"+changedName+"」":"")
+        : "六爻安静，传统上主渐进守成";
+    } else {
+      brief = moving.length
+        ? "Moving lines "+moving.join(", ")+" ("+moving.map(m=>LQ_EN[lqArr[m-1]]||lqArr[m-1]).join(", ")+") — traditionally "
+          +(moving.map(m=>lqArr[m-1]).includes("官鬼")?"change under pressure":moving.map(m=>lqArr[m-1]).includes("妻财")?"resource and financial movement":"change and turning points")
+          +(changedName?", changed hexagram "+changedName+" ("+GUA_EN[changedName]+")":"")
+        : "all lines still — steady progress";
+    }
+    html+=`<div class="quote">${t("dirTitle")}${L==="zh"?"：":": "}${brief}${L==="zh"?"。":". "}${t("analysisNote2")}</div>`;
+  }
+
+  html+=`<div class="disclaimer">${t("lyDisclaimer")}</div>`;
+  $("liuyaoOut").innerHTML=html;
+}
+
+/* ============ 模块三：五行养生茶 ============ */
+const TEA_TABLE={
+  "水偏弱":{t:{zh:"桑葚枸杞茶",en:"Mulberry & Goji Tea"},m:{zh:"桑葚、枸杞、红枣",en:"mulberry ~5g, goji ~5g, red dates 2 (split)"},
+    d:{zh:"传统上水对应肾与藏精",en:"water traditionally corresponds to the kidney and storing esense"}},
+  "火偏旺":{t:{zh:"菊花麦冬茶",en:"Chrysanthemum & Ophiopogon Tea"},m:{zh:"菊花、麦冬、甘草",en:"chrysanthemum 3–5 blooms, ophiopogon ~3g, licorice ~1g"},
+    d:{zh:"传统上火对应心与藏神",en:"fire traditionally corresponds to the heart and housing the spirit"}},
+  "木偏旺":{t:{zh:"玫瑰佛手茶",en:"Rose & Fingered Citron Tea"},m:{zh:"玫瑰花、佛手、陈皮",en:"rose 3–5 blooms, fingered citron ~3g, tangerine peel ~3g"},
+    d:{zh:"传统上木对应肝与疏泄",en:"wood traditionally corresponds to the liver and free flow"}},
+  "木偏弱":{t:{zh:"玫瑰山楂茶",en:"Rose & Hawthorn Tea"},m:{zh:"玫瑰花、山楂、麦芽",en:"rose 3–5 blooms, hawthorn ~5g, malt ~5g"},
+    d:{zh:"疏泄不足之倾向",en:"a tendency of insufficient free flow"}},
+  "土偏弱":{t:{zh:"山药茯苓茶",en:"Yam & Poria Tea"},m:{zh:"山药、茯苓、陈皮",en:"yam ~5g (dried slices), poria ~5g, tangerine peel ~3g"},
+    d:{zh:"传统上土对应脾与运化",en:"earth traditionally corresponds to the spleen and transformation"}},
+  "土偏旺":{t:{zh:"陈皮山楂茶",en:"Tangerine Peel & Hawthorn Tea"},m:{zh:"陈皮、山楂、麦芽",en:"tangerine peel ~3g, hawthorn ~5g, malt ~5g"},
+    d:{zh:"运化滞重之倾向",en:"a tendency of sluggish transformation"}},
+  "金偏弱":{t:{zh:"百合玉竹茶",en:"Lily Bulb & Dwarf Lily-Fern Tea"},m:{zh:"百合、玉竹、蜂蜜（温后加）",en:"lily bulb ~5g, dwarf lily-fern ~5g, honey a little (added when warm)"},
+    d:{zh:"传统上金对应肺与主气",en:"metal traditionally corresponds to the lung and governing qi"}},
+  "金偏旺":{t:{zh:"桑叶罗汉果茶",en:"Mulberry Leaf & Monk Fruit Tea"},m:{zh:"桑叶、罗汉果",en:"mulberry leaf ~3g, monk fruit 1/4 (cracked)"},
+    d:{zh:"气机偏燥之倾向",en:"a tendency of dry qi dynamics"}},
+  "水偏旺":{t:{zh:"生姜紫苏茶",en:"Ginger & Perilla Tea"},m:{zh:"生姜、紫苏、红枣",en:"ginger 3 slices, perilla ~3g, red dates 2"},
+    d:{zh:"寒湿偏重之倾向",en:"a tendency of cold-damp excess"}},
+  "五行均衡":{t:{zh:"四时平和茶",en:"Four-Season Balanced Tea"},m:{zh:"枸杞、菊花、红枣、陈皮",en:"goji ~5g, chrysanthemum 3–5 blooms, red dates 2 (split), tangerine peel ~3g"},
+    d:{zh:"无明显偏颇",en:"no marked imbalance"}}};
+
+function teaHtml(struct,entry){
+  const {t:teaT,m:teaM,d:teaD}=entry;
+  return `<div class="tea-box"><b>${teaT[LANG]}</b><br>${t("teaName")(teaT[LANG],teaM[LANG],teaD[LANG])}</div>`;
+}
+function runTeaFromBazi(){
+  if(!lastBazi){ $("teaOut").innerHTML=`<div class="quote">${t("teaNoBazi")}</div>`; show('panelBazi'); return; }
+  const {wx,max,min}=lastBazi;
+  const minWx=Object.keys(wx).filter(k=>wx[k]===wx[min]);
+  const struct=minWx.length===1&&wx[min]<=2? minWx[0]+"偏弱" : (Object.keys(wx).filter(k=>wx[k]===wx[max]).length===1&&wx[max]>=6? max+"偏旺" : "五行均衡");
+  const entry=TEA_TABLE[struct]||TEA_TABLE["五行均衡"];
+  const minDisp = LANG==="zh" ? (minWx.join("、")||"无") : (minWx.map(k=>WXEN[k]).join(", ")||"none");
+  $("teaOut").innerHTML=`<div class="quote">${t("teaStructure")(max,minDisp)}</div>`
+    +teaHtml(struct,entry)+`<div class="disclaimer">${t("teaDisclaimer")}</div>`;
+}
+function runTeaGeneric(){
+  $("teaOut").innerHTML=`<div class="quote">${t("teaGeneric")}</div>`
+    +teaHtml("五行均衡",TEA_TABLE["五行均衡"])+`<div class="disclaimer">${t("teaDisclaimer")}</div>`;
+}
+
+/* ============ 模块四：传统养生文化（穴位图鉴 + 导引文化） ============ */
+/* 动作分解简笔图（姿势图库，8 式循环） */
+const POSES=[
+`<circle cx="50" cy="22" r="8"/><path d="M50 30 v34 M50 36 l-16 -14 M50 36 l16 -14 M50 64 l-8 20 M50 64 l8 20"/>`,
+`<circle cx="50" cy="20" r="8"/><path d="M50 28 v36 M50 34 l-22 -22 q-6 -3 -10 6 M50 34 l22 -22 q6 -3 10 6 M50 64 l-8 20 M50 64 l8 20"/>`,
+`<circle cx="50" cy="24" r="8"/><path d="M50 32 v28 M50 38 l-18 -26 h-8 M50 38 l18 -26 h8 M50 60 l-8 22 M50 60 l8 22"/>`,
+`<circle cx="50" cy="26" r="8"/><path d="M50 34 v30 M36 42 h28 M50 64 l-7 18 M50 64 l7 18"/>`,
+`<path d="M30 40 q20 -14 40 0 q-20 14 -40 0"/><path d="M26 58 q10 -8 24 0 M54 58 q10 -8 24 0"/>`,
+`<circle cx="50" cy="22" r="8"/><path d="M50 30 v32 M50 36 l-14 -18 M50 36 l14 -18 M42 62 l8 18 M58 62 l-8 18"/><circle cx="34" cy="16" r="4"/><circle cx="66" cy="16" r="4"/>`,
+`<circle cx="50" cy="24" r="8"/><path d="M50 32 v30 M38 40 q12 -8 24 0 M50 62 l-6 18 M50 62 l6 18"/>`,
+`<circle cx="50" cy="50" r="22"/><path d="M50 28 a11 11 0 0 1 0 22 a11 11 0 0 0 0 22 a22 22 0 0 1 0 -44"/>`,
+`<circle cx="50" cy="18" r="7"/><path d="M50 25 v30 M50 31 l-16 -14 M50 31 l16 -14 M42 55 l8 24 M58 55 l-8 24"/><path d="M30 44 q20 -8 40 0"/>`,
+`<circle cx="50" cy="20" r="7"/><path d="M50 27 v34 M50 33 l-20 -18 M50 33 l20 -18 M50 61 l-8 22 M50 61 l8 22"/><path d="M40 47 l20 8"/>`,
+`<circle cx="50" cy="22" r="7"/><path d="M50 29 v26 M50 35 l-18 -12 M50 35 l18 -12 M50 55 l-7 22 M50 55 l7 22"/><circle cx="32" cy="23" r="4"/><circle cx="68" cy="23" r="4"/>`,
+`<circle cx="50" cy="24" r="7"/><path d="M50 31 v28 M36 39 q14 -8 28 0 M50 59 l-6 22 M50 59 l6 22"/>`,
+`<circle cx="50" cy="16" r="7"/><path d="M50 23 q-8 10 -16 14 M50 23 q8 10 16 14 M42 37 l-4 26 M58 37 l4 26"/><path d="M34 51 q16 6 32 0"/>`,
+`<circle cx="50" cy="20" r="7"/><path d="M50 27 v34 M50 33 l-22 -6 M50 33 l22 -6 M50 61 l-7 22 M50 61 l7 22"/><path d="M28 27 l-6 -3 M72 27 l6 -3"/>`,
+`<circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="8"/><path d="M50 30 v40 M30 50 h40"/>`,
+];
+/* 八段锦专属动作图（8 张，每动一张） */
+const BADUAN_ICONS=[
+`<circle cx="50" cy="18" r="7"/><path d="M50 25 v36 M50 31 l-14 -18 M50 31 l14 -18 M50 61 l-7 22 M50 61 l7 22"/>`,  /* 托天 */
+`<circle cx="50" cy="20" r="7"/><path d="M50 27 v34 M50 33 l-28 -4 M50 33 l28 -12 M50 61 l-7 22 M50 61 l7 22"/><path d="M22 29 l-8 -2"/><path d="M78 21 l8 -2"/>`,
+`<circle cx="50" cy="20" r="7"/><path d="M50 27 v36 M50 33 l-12 -20 M50 33 l16 16 M50 63 l-7 20 M50 63 l7 20"/>`,
+`<circle cx="50" cy="20" r="7"/><path d="M50 27 v34 M50 33 l-14 -16 M50 33 l14 -16 M50 61 l-7 22 M50 61 l7 22"/><path d="M57 17 l9 -3"/>`,
+`<circle cx="50" cy="16" r="7"/><path d="M50 23 q-6 12 -14 16 M50 23 q6 12 14 16 M46 39 l-4 22 M54 39 l4 22"/><path d="M36 55 q14 6 28 0"/>`,
+`<circle cx="50" cy="22" r="7"/><path d="M50 29 q3 12 0 24 M44 38 l-12 6 M56 38 l12 6 M50 53 l-8 22 M50 53 l8 22"/>`,
+`<circle cx="50" cy="20" r="7"/><path d="M50 27 v34 M50 33 l-18 -4 M50 33 l18 -4 M50 61 l-7 22 M50 61 l7 22"/><circle cx="32" cy="29" r="5"/>`,
+`<circle cx="50" cy="18" r="7"/><path d="M50 25 v30 M50 31 l-12 -18 M50 31 l12 -18 M50 55 l-7 14 M50 55 l7 14"/><path d="M43 69 l-5 9 M57 69 l5 9"/>`,
+];
+function baduanIcon(i){
+  const body=BADUAN_ICONS[i]||POSES[i%POSES.length];
+  return `<svg viewBox="0 0 100 100" width="76" height="76" style="flex-shrink:0" fill="none" stroke="#b08d57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+}
+
+function poseSvg(artIdx, actIdx){
+  const body=POSES[(artIdx*7+actIdx)%POSES.length];
+  return `<svg viewBox="0 0 100 100" width="76" height="76" style="flex-shrink:0" fill="none" stroke="#b08d57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+}
+function toggleArt(id){
+  const box=document.getElementById("acts-"+id);
+  if(!box) return;
+  const open=box.style.display!=="none";
+  box.style.display=open?"none":"block";
+  const tg=document.getElementById("tg-"+id);
+  if(tg) tg.textContent=open?t("expand"):t("collapse");
+}
+
+function renderCulture(){
+  const L=LANG;
+  const zh = L==="zh";
+  const N = zh ? {baihui:"百会",yintang:"印堂",danzhong:"膻中",
+    baihuiS:"头顶正中 · 诸阳之会",yintangS:"两眉头中点 · 命宫",danzhongS:"两乳头连线中点 · 气会",
+    head:"人体正面穴位图（传统定位）"} : {baihui:"Baihui",yintang:"Yintang",danzhong:"Danzhong",
+    baihuiS:"vertex · gathering of all yang",yintangS:"between the brows · life palace",danzhongS:"chest center · gathering of qi",
+    head:"Front view · traditional locations"};
+  const svg=`<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:440px;display:block;margin:0 auto">
+    <!-- 人体轮廓 -->
+    <g style="fill:var(--gold-bg,#faf5ec);stroke:var(--gold,#b08d57)" stroke-width="1.2">
+      <circle cx="250" cy="92" r="46"/>
+      <path d="M250 46 a46 46 0 0 1 30 12 l-4 -18 a-30 30 0 0 0 -52 0 l-4 18 a46 46 0 0 1 30 -12z" style="fill:var(--gold,#b08d57)" opacity="0.25" stroke="none"/>
+      <rect x="238" y="134" width="24" height="20" rx="6"/>
+      <path d="M196 158 h108 a14 14 0 0 1 14 14 v150 a14 14 0 0 1 -14 14 h-108 a14 14 0 0 1 -14 -14 v-150 a14 14 0 0 1 14 -14z"/>
+      <path d="M196 174 q-26 6 -30 40 l-6 78 q-2 14 8 20" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <path d="M304 174 q26 6 30 40 l6 78 q2 14 -8 20" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <path d="M222 336 l-14 130" fill="none" stroke-width="11" stroke-linecap="round"/>
+      <path d="M278 336 l14 130" fill="none" stroke-width="11" stroke-linecap="round"/>
+    </g>
+    <!-- 面部细节 -->
+    <g style="stroke:var(--sub,#8a8072)" stroke-width="1.2" fill="none" opacity="0.7">
+      <path d="M228 84 q8 -4 16 0"/><path d="M256 84 q8 -4 16 0"/>
+      <circle cx="236" cy="94" r="2.2" style="fill:var(--sub,#8a8072)"/><circle cx="264" cy="94" r="2.2" style="fill:var(--sub,#8a8072)"/>
+      <path d="M250 98 l0 12 M244 112 q6 4 12 0"/>
+      <path d="M242 122 q8 5 16 0"/>
+    </g>
+    <!-- 乳头连线（膻中定位参考） -->
+    <g style="stroke:var(--line,#e5ded2)" stroke-width="0.8" stroke-dasharray="4 4">
+      <line x1="216" y1="216" x2="284" y2="216"/>
+      <circle cx="216" cy="216" r="3" style="fill:var(--line,#e5ded2)"/><circle cx="284" cy="216" r="3" style="fill:var(--line,#e5ded2)"/>
+    </g>
+    <!-- 穴位标记 -->
+    <g>
+      <circle cx="250" cy="44" r="12" fill="none" style="stroke:var(--gold,#b08d57)" stroke-width="1.5" opacity="0.5"/>
+      <circle cx="250" cy="44" r="6.5" style="fill:var(--gold,#b08d57)"/>
+      <circle cx="250" cy="92" r="6.5" style="fill:var(--gold,#b08d57)"/>
+      <circle cx="250" cy="216" r="12" fill="none" style="stroke:var(--gold,#b08d57)" stroke-width="1.5" opacity="0.5"/>
+      <circle cx="250" cy="216" r="6.5" style="fill:var(--gold,#b08d57)"/>
+    </g>
+    <!-- 引线与标签 -->
+    <g style="stroke:var(--border,#e5ded2)" stroke-width="0.8">
+      <line x1="262" y1="44" x2="396" y2="44"/><line x1="262" y1="92" x2="396" y2="92"/><line x1="262" y1="216" x2="396" y2="216"/>
+    </g>
+    <g font-size="16" style="fill:var(--ink)" font-weight="600">
+      <text x="406" y="40">${N.baihui}</text>
+      <text x="406" y="88">${N.yintang}</text>
+      <text x="406" y="212">${N.danzhong}</text>
+    </g>
+    <g font-size="12" style="fill:var(--sub,#8a8072)">
+      <text x="406" y="58">${N.baihuiS}</text>
+      <text x="406" y="106">${N.yintangS}</text>
+      <text x="406" y="230">${N.danzhongS}</text>
+    </g>
+    <text x="250" y="520" text-anchor="middle" font-size="13" style="fill:var(--sub,#8a8072)">${N.head}</text>
+  </svg>`;
+  $("cultureOut").innerHTML=
+    `<div class="quote">${t("cultureIntro")}</div>`
+    +`<div class="tea-box"><b>${t("artsTitle")}</b></div>`
+    +ARTS.map((a,ai)=>`<div class="tea-box" id="art-${a.id}" style="cursor:pointer" onclick="toggleArt('${a.id}')">
+      <b>${a.name[L]}</b> <span style="font-size:11px;color:var(--sub,#8a8072)">${t("artOrigin")}</span>
+      <span id="tg-${a.id}" style="float:right;font-size:12px;color:var(--gold,#b08d57)">${t("expand")}</span>
+      <div id="acts-${a.id}" style="display:none;margin-top:10px">
+        ${a.acts.map((ac,ci)=>`<div style="display:flex;align-items:flex-start;gap:12px;margin:10px 0">${a.id==="baduan"?baduanIcon(ci):poseSvg(ai,ci)}
+          <div><b style="font-size:14px">${ac.n[L]}</b><br><span style="font-size:12px;color:var(--sub,#8a8072)">${ac.d[L]}</span></div></div>`).join("")}
+      </div>
+    </div>`).join("")
+    +svg
+    +`<div class="tea-box"><b>${t("mainPtsTitle")}</b><br><span class="tag">${t("ptBaihui")}</span><br><span class="tag">${t("ptYintang")}</span><br><span class="tag">${t("ptDanzhong")}</span><br>${t("ptNote")}</div>`
+    +`<div class="tea-box"><b>${t("extraPtsTitle")}</b><br>`
+    +EXTRA_PTS.map(p=>`<span class="tag"><b>${p.name[L]}</b> ${p.loc[L]}<br><span style="font-size:11px">${p.trad[L]}</span></span>`).join("<br><br>")
+    +`</div>`
+    +`<div class="quote" style="font-weight:600">${t("cultureSafety")}</div>`
+    +`<div class="disclaimer">${t("cultureDisclaimer")}</div>`;
+}
+
+/* ============ 初始化 ============ */
+renderShell();
+setLang(LANG);
+</script>
+</body>
+</html>
